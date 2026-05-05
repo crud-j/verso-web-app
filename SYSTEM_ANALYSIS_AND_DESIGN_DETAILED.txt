@@ -1,0 +1,774 @@
+VERSOGYM WEB APPLICATION - DETAILED SYSTEM ANALYSIS AND DESIGN
+Generated: 2026-03-19
+Project Root: c:\xampp\htdocs\VERSOGYMWEB
+
+====================================================================
+1) SYSTEM OVERVIEW
+====================================================================
+VersoGym is a role-based gym management web application built mainly in PHP + MySQL, with Tailwind/Alpine/vanilla JS frontend behavior. The system supports:
+
+- Public website and lead capture (landing, contact form, booking prompts)
+- Authentication (local email/password + Google OAuth)
+- Account verification (OTP and Google verification code flow)
+- Customer dashboard (workout scheduling, memberships, payments, social feed, chat, buddies, BMI)
+- Trainer dashboard (session management, client communication, profile, reports)
+- Admin dashboard (operations, analytics, payment confirmation/refunds, moderation, plans, check-ins)
+- Payment processing using PayMongo + manual GCash confirmation workflows
+- AI chatbot (Gemini) with strict prompt guardrails and rate limiting
+
+The app is functionally centralized around `api.php` for dashboard AJAX actions and `admindash.php` for admin-specific API + UI.
+
+
+====================================================================
+2) HIGH-LEVEL ARCHITECTURE
+====================================================================
+2.1 Technology Stack
+- Backend: PHP 7.4+ style code (mysqli, PHPMailer, Google Client, PayMongo SDK)
+- Database: MySQL/MariaDB (schema in `database_setup.sql`)
+- Frontend: HTML + Tailwind + Alpine + custom JS (`assets/js/script.js`)
+- Email: SMTP via PHPMailer (`mailer.php` / backend mail scripts)
+- Payments: PayMongo source/payment/refund flow + manual validation path
+- AI: Gemini REST endpoint in `chat_bot_services/customerdash-chatbot/gemini-chatbot.php`
+
+2.2 Main Runtime Components
+A) Public UI Layer
+- `index.php`: public landing page with trainers, services, testimonials, forms
+- `login.php`, `register.php`, `verify_otp.php`, `reset_password.php`, Google auth pages
+
+B) Customer Runtime
+- `customerdash.php`: dashboard shell (loads app state + JS)
+- `assets/js/script.js`: primary state machine and frontend controller
+- `api.php`: primary JSON API and SSE realtime endpoint
+
+C) Admin Runtime
+- `admindash.php`: combined admin UI + JSON endpoints
+
+D) Trainer Runtime
+- `trainerdash/trainerdashboard.php`: trainer UI + some direct actions
+- Also consumes `api.php` trainer endpoints
+
+E) Shared Services
+- `config.php`: env loading, constants, DB connection, utility functions
+- `backend/csrf.php`: CSRF token generation/validation
+- `backend/notification_helper.php`: notification insert helpers
+- `backend/RateLimiter.php`: session-based throttling
+- `backend/shared_functions.php`: business logic helpers
+
+F) Payments & Webhooks
+- `backend/PayMongoHelper.php`: source/refund helpers
+- `backend/paymongo/paymongo_webhook.php`: event handling and DB updates
+
+
+====================================================================
+3) ACTORS AND ROLE MODEL
+====================================================================
+3.1 Customer
+Capabilities:
+- Register/login (local or Google)
+- Verify account (OTP or Google code)
+- Complete profile
+- Buy membership / submit payment proofs
+- Book trainer sessions
+- Manage workouts and BMI logs
+- Social feed posting/liking/commenting
+- Chat with admin and qualified trainer contacts
+- Manage buddy relationships
+
+3.2 Trainer
+Capabilities:
+- View trainer dashboard metrics and booking queues
+- Confirm/decline/reschedule/cancel own bookings
+- Update trainer profile (specialty/bio)
+- Chat with admin/customers based on booking relation
+- See reviews and basic performance stats
+
+3.3 Admin
+Capabilities:
+- Full operations control dashboard
+- View customers, bookings, payments, plans, feed, check-ins, logs
+- Confirm/reject manual payments
+- Process PayMongo or manual refunds
+- Approve/reject student discount verifications
+- Broadcast notifications
+- Moderate feed and users (ban)
+- Export reports
+
+
+====================================================================
+4) DATABASE DESIGN (CORE TABLES AND PURPOSE)
+====================================================================
+Core account and identity tables:
+- `users`: all users (customer/admin/trainer), account status, membership status, verification fields
+- `google_verifications`: Google code-token verification records
+- `email_verifications`: OTP hash records for local signup
+- `password_resets`: reset tokens with expiry and used flag
+- `login_history`: login audit logs
+
+Operations and commerce:
+- `plans`: plan master catalog with price and duration interval
+- `payments`: payment records (manual + PayMongo IDs + proofs + status lifecycle)
+- `memberships`: membership validity periods and payment linkage
+- `refunds`: refund ledger and admin attribution
+- `check_ins`: member/walk-in attendance log
+
+Training workflow:
+- `trainers`: trainer profiles and linkage to `users`
+- `bookings`: trainer session requests and status lifecycle
+- `trainer_ratings`: post-session ratings and moderation status
+
+Customer activity and social:
+- `workouts`: self-scheduled workouts
+- `bmi_history`: BMI tracking
+- `feed_posts`, `feed_comments`, `feed_post_likes`: social module
+- `chat_messages`: direct messaging
+- `buddies`: social connection graph + request state
+- `chat_blocks`: block list
+- `notifications`: cross-module notification system with JSON payload support
+- `contact_messages`: website inquiries
+- `student_proofs`: proof records
+
+Notable data constraints and semantics:
+- Users have `account_status` (`active`, `suspended`, `banned`, pending states)
+- Booking status uses enum (`Pending`, `Confirmed`, `Declined`, `Completed`, `Cancelled`)
+- Student discount state tracked via `users.student_status` + expiry date
+- Payment rows often serve as workflow triggers for admin review
+
+
+====================================================================
+5) AUTHENTICATION, AUTHORIZATION, AND ACCOUNT LIFECYCLE
+====================================================================
+5.1 Local Registration (`register.php`)
+Flow:
+1. Validate CSRF and required fields
+2. Check duplicate email
+3. Insert `users` row (customer default pending verification/account status)
+4. Insert OTP hash in `email_verifications`
+5. Send OTP mail
+6. Redirect to `verify_otp.php`
+
+5.2 OTP Verification (`verify_otp.php`)
+- Rate limited verification attempts
+- Compares submitted OTP against hashed OTP in DB
+- On success:
+  - Sets `email_verified=1`
+  - Sets `account_status='active'`
+  - Sets `membership_status='pending_profile'`
+  - Deletes verification row
+  - Creates login session
+  - Redirect target: `register.php` for profile completion stage
+
+5.3 Google OAuth (`auth_google.php` + `google_callback.php`)
+- OAuth redirect via Google client
+- Callback checks if user exists by oauth UID or by email
+- Handles account linking for existing local account
+- Admin email logic receives immediate active/admin handling
+- New customer via Google is inserted as pending and receives verification code/token
+- Verification can complete via:
+  - direct link (`verify_google.php`)
+  - code page + AJAX (`verify_gauth_code.php` + `backend/submit_gauth_code.php`)
+- Polling endpoint `backend/check_verification_status.php` auto-redirects verified users
+
+5.4 Login (`login.php`)
+- Validates password hash for local login
+- Blocks banned/suspended users
+- Enforces email verification for local accounts
+- Prevents password login for Google-only users
+- Logs login to `login_history`
+- Creates session keys (`user_id`, `role`, etc.)
+- Role-based redirect:
+  - admin -> `admindash.php`
+  - trainer -> `trainerdash/trainerdashboard.php`
+  - customer -> `customerdash.php`
+
+5.5 Password Reset
+- Request in `api.php` action `forgot_password`
+- Writes hashed token to `password_resets`, sends reset email
+- Reset page `reset_password.php` validates token, updates `users.password`, marks token used
+
+
+====================================================================
+6) CUSTOMER DASHBOARD FUNCTIONAL ANALYSIS
+====================================================================
+Main shell: `customerdash.php`
+Main controller: `assets/js/script.js`
+Main API: `api.php`
+
+6.1 Initialization and State Loading
+- Frontend calls `api.php?action=get_dashboard_essentials`
+- Returns user profile, notifications, workouts, trainers, membership snapshot, last payment, post counts, buddy counts, streak, and CSRF token
+
+6.2 Workout Scheduling and Progress
+GET endpoints:
+- `get_workouts`
+- `get_workout_progress_clears`
+POST endpoints:
+- `add_workout`
+- `update_workout_status`
+- `clear_workout_progress`
+- `clear_workouts_bulk`
+- `cancel_workout`
+
+Behavior:
+- User can create personal workout entries with date/time/type/recurrence
+- Completion status updates streak calculation logic
+- Progress reset stores audit rows in `workout_progress_clears`
+
+6.3 Membership and Payment (Customer side)
+Paths:
+- Manual/GCash payment path via API actions
+- Legacy/alternate forms still exist in some files
+
+Major actions:
+- `create_gcash_payment`:
+  - validates inputs
+  - optional uploads: proof of payment and student proof
+  - duplicate reference checks
+  - booking or membership metadata generation
+  - inserts pending payment row
+  - calls PayMongo source creation
+  - stores PayMongo source id
+  - notifies customer and admins
+
+- `create_booking_payment`:
+  - creates booking + linked payment in transaction
+  - uploads proof
+  - dedupe checks
+  - sends notifications and email
+
+- `purchase_membership` (manual immediate path):
+  - inserts payment as completed
+  - inserts membership row
+  - updates user membership status active
+  - sends notification and email
+
+6.4 Booking Workflows
+- `book_appointment` creates pending booking and pending payment flow (member-only gate)
+- checks duplicate slot constraints
+- emits notifications to admin and customer
+- email confirmation templates used
+
+6.5 Social Feed
+GET:
+- `get_feed_posts` (visibility-aware pagination)
+- `get_user_posts`
+POST:
+- `post_feed`, `delete_feed_post`, `like_post`, `comment_on_post`
+- admin moderation: `admin_delete_feed_post`, `admin_edit_feed_post`
+
+Feed visibility model:
+- `community`: visible to all
+- `buddies`: visible only to accepted buddies
+- `me`: private
+
+6.6 Chat and Buddies
+GET:
+- `get_chat_contacts`
+- `get_chat_buddies_data`
+- `get_chat_messages_for_user`
+- `get_potential_buddies`
+- `get_mutual_buddies`
+POST:
+- `send_message`
+- `mark_chat_read`
+- `toggle_block_user`
+- `manage_buddy`
+- `user_typing`
+
+Rules:
+- Customer chat contacts include admin + trainers based on confirmed/completed bookings
+- Membership status gates some social features
+- Block list enforced before sending messages
+
+6.7 Notifications
+GET:
+- `get_notifications`
+POST:
+- `mark_notification`, `mark_notification_read`, `mark_all_read`, `clear_notifications`
+
+6.8 BMI Module
+GET `get_bmi_history`
+POST `save_bmi`
+- Stores computed BMI and dimensional context in `bmi_history`
+
+6.9 Student Discount Request (Customer side)
+- `request_manual_verification` action uploads proof and creates pending verification payment context
+- `submit_student_proof` updates `users.student_status='pending'` and notifies admins
+
+
+====================================================================
+7) TRAINER DASHBOARD FUNCTIONAL ANALYSIS
+====================================================================
+Main trainer UI: `trainerdash/trainerdashboard.php`
+Additional trainer API actions in `api.php`:
+- `get_trainer_dashboard`
+- `get_trainer_report_data`
+- `trainer_update_booking`
+- `update_trainer_profile`
+
+7.1 Metrics and Reporting
+`get_trainer_dashboard` returns:
+- total clients
+- upcoming sessions
+- sessions today
+- earnings this month (payments joined to bookings)
+- satisfaction averages/counts
+- booking list
+- trainer profile specialty/bio
+- client list and notifications
+
+`get_trainer_report_data` returns:
+- monthly session and revenue stats
+- completion rate
+- bookings overview
+- demographics buckets (age bands)
+- revenue trend series
+
+7.2 Booking Decisioning
+Trainer can:
+- Accept -> booking `Confirmed`
+- Decline -> booking `Declined`
+- Cancel
+- Reschedule date/time
+
+System effects:
+- Customer notifications are generated
+- Booking status email can be sent
+- Buddy connection auto-created on confirmation
+
+7.3 Trainer Communication
+- Trainer chat uses same `chat_messages` domain via `api.php`
+- SSE receives `new_chat_message` and `new_notification` events
+
+
+====================================================================
+8) ADMIN DASHBOARD FUNCTIONAL ANALYSIS
+====================================================================
+Main file: `admindash.php` (monolithic UI + API action handler)
+
+8.1 Data Aggregation and Monitoring
+`action=get_dashboard_data` collects:
+- user/customer statistics
+- revenue totals and trend deltas
+- bookings, contact messages, payments
+- login history
+- feed posts
+- check-ins
+- trainers/plans
+- refund logs
+- testimonials (ratings moderation queue)
+- student verification queue
+- notifications and chat summaries
+
+8.2 Analytics Endpoints
+- `get_signup_trends` (daily/weekly/monthly; optional plan filter)
+- `get_revenue_trends` (period + plan filter)
+- `get_plan_distribution`
+
+8.3 Payment and Membership Administration
+Actions:
+- `update_payment_status`
+- `confirm_manual_payment`
+- `confirm_payment`
+- `refund_payment` (PayMongo refund + DB updates)
+- `manual_refund_payment` (proof upload + DB-only refund logging)
+- `reset_revenue` (archives old completed/paid rows)
+
+Effects:
+- activates memberships when confirming
+- creates customer notifications + email
+- deactivates membership and user status on refund
+
+8.4 Booking/Operations Admin
+- add/update/delete booking metadata
+- cannot approve trainer-owned booking status in current rule design
+- log member check-in
+- log walk-in payment and check-in
+
+8.5 User, Content, and Community Admin
+- ban user
+- broadcast notification to all customers
+- delete/edit feed post
+- mark contact read
+- chat with customers and trainers
+
+8.6 Plans and Catalog
+- add/update/delete plans (`plans` table)
+
+8.7 Student Discount Administration
+- approve/reject manual verification (`approve_manual_verification`, `reject_manual_verification`)
+- direct status management action (`admin_manage_student_discount`)
+
+8.8 Reporting Export
+- `action=export_report` supports CSV outputs for signups and revenue report types
+
+
+====================================================================
+9) PAYMENT SYSTEM DESIGN
+====================================================================
+9.1 Payment Modes Present
+A) PayMongo Source flow (recommended runtime)
+B) Manual GCash proof + admin confirmation
+C) Legacy form handlers exist and some are deprecated
+
+9.2 PayMongo Integration Components
+- `backend/PayMongoHelper.php`: source creation, refunds, signature verification
+- `backend/paymongo/paymongo_webhook.php`: processes `source.chargeable`
+
+Webhook behavior (important):
+1. Verify webhook signature
+2. Parse event and metadata
+3. Idempotency check using `paymongo_source_id`
+4. Create PayMongo payment object
+5. Insert local payment rows + membership/booking pending rows
+6. Notify customer/trainer/admin
+
+9.3 Status Lifecycles
+Common status values observed:
+- Pending
+- Pending Confirmation
+- Completed / Paid
+- Failed
+- Refunded
+- verification_failed
+
+Membership flow can be pending then activated by admin confirmation.
+
+9.4 Refund Handling
+- API-backed refund via PayMongo (`refund_payment`)
+- Manual refund with proof upload (`manual_refund_payment`)
+- Refund logs written to `refunds`
+- User/membership states updated and user notified
+
+
+====================================================================
+10) REAL-TIME COMMUNICATION DESIGN
+====================================================================
+Single SSE endpoint in `api.php` (`action=sse_stream`) streams:
+- `new_chat_message`
+- `new_notification`
+- `typing_status`
+
+Technical behavior:
+- session_write_close used for concurrency
+- looping heartbeat with short reconnect window
+- incremental delivery based on last IDs
+
+Client side (`assets/js/script.js` and trainer page JS):
+- EventSource listeners update UI badges/chat lists in real-time
+
+
+====================================================================
+11) CHATBOT SERVICE DESIGN (GEMINI)
+====================================================================
+Files:
+- `chat_bot_services/customerdash-chatbot/chatbot-widget.php`
+- `chat_bot_services/customerdash-chatbot/gemini-chatbot.php`
+
+Security and controls:
+- strict CORS origin checks
+- CSRF token validation
+- rate limiting
+- prompt sanitization and max length
+- dedicated error logging file
+
+Business prompt design:
+- hardcoded gym facts/prices/services
+- behavioral instructions for concise motivational style
+- constraints for booking guidance (dashboard redirection)
+
+Frontend interaction:
+- chatbot widget posts prompt + history + csrf
+- renders markdown-style output and action buttons
+
+
+====================================================================
+12) SECURITY CONTROLS IMPLEMENTED
+====================================================================
+Implemented controls:
+- Session-based authentication and role gates
+- CSRF token checks for mutating actions
+- Prepared statements in most DB queries
+- Password hashing via `password_hash`/`password_verify`
+- OTP and reset tokens stored hashed
+- Rate limiting for OTP, resend, chatbot, and some payment operations
+- File upload checks (MIME, size, dimensions in feed)
+- Account status controls (`banned`, `suspended`, pending states)
+- Generic forgot-password success message to prevent user enumeration
+
+Operational caveats observed from code review:
+- Some files contain duplicate or legacy logic; consistent centralization is partial.
+- A few helper/legacy modules reference old table or column patterns.
+- There are hardcoded assumptions in some paths (e.g., admin ID assumptions in places).
+- PayMongo helper currently contains a hardcoded webhook secret value in code (should ideally be env-driven only).
+
+
+====================================================================
+13) FILE-LEVEL MODULE MAP (PRACTICAL)
+====================================================================
+Core config/security:
+- `config.php`
+- `backend/config.php`
+- `backend/csrf.php`
+- `backend/RateLimiter.php`
+- `backend/notification_helper.php`
+
+Auth/account:
+- `login.php`, `register.php`
+- `verify_otp.php`, `reset_password.php`
+- `auth_google.php`, `google_callback.php`, `verify_google.php`, `verify_gauth_code.php`
+- `backend/submit_gauth_code.php`, `backend/resend_verification.php`, `backend/resend_otp.php`, `backend/check_verification_status.php`
+
+Customer:
+- `customerdash.php`
+- `assets/js/script.js`
+- `api.php`
+
+Admin:
+- `admindash.php`
+
+Trainer:
+- `trainerdash/trainerdashboard.php`
+- supplemental trainer endpoints in `backend/trainerdashbackend/*` and `trainerdash/*`
+
+Payments:
+- `backend/PayMongoHelper.php`
+- `backend/paymongo/paymongo_webhook.php`
+- `backend/confirm_payment.php`
+
+Public site:
+- `index.php`
+- `contact.php` / `backend/contact.php`
+
+
+====================================================================
+14) MAIN BUSINESS PROCESS SEQUENCES (TEXTUAL)
+====================================================================
+14.1 New Local Customer Onboarding
+1. Register form submitted
+2. User row created as unverified pending
+3. OTP record stored and email sent
+4. OTP verified
+5. User activated and session created
+6. Redirect to profile completion
+7. User accesses dashboard and can proceed to membership/payment
+
+14.2 Membership Purchase (GCash/PayMongo route)
+1. Customer submits membership purchase data
+2. API validates and records pending payment
+3. PayMongo source created; user redirected to checkout
+4. Webhook source.chargeable received
+5. Local payment + membership pending records inserted
+6. Admin notified to confirm
+7. Admin confirms payment -> membership active + user notified
+
+14.3 Booking with Trainer
+1. Customer submits booking details + payment reference/proof
+2. System creates booking `Pending` and payment `Pending Confirmation`
+3. Admin/trainer notified
+4. Trainer confirms/declines/reschedules
+5. Customer receives notification and optionally email update
+
+14.4 Refund Process
+1. Admin triggers refund (PayMongo or manual)
+2. Refund ledger row inserted
+3. Payment marked refunded
+4. Membership deactivated/refunded
+5. User notified
+
+14.5 Social Interaction
+1. Member posts feed content (visibility-aware)
+2. Buddies notified on eligible post
+3. Likes/comments create engagement notifications
+4. Admin moderation tools can edit/delete problematic content
+
+
+====================================================================
+15) SAD-ORIENTED DESIGN NOTES (FOR YOUR REPORT)
+====================================================================
+You can frame the system in your System Analysis and Design documentation as:
+
+A) Architectural Style
+- Hybrid monolithic PHP app with modular helper services and API endpoints.
+
+B) Design Priorities
+- Operational practicality (admin visibility)
+- Real-time UX via SSE
+- Membership-gated premium feature model
+- Payment safety through pending-confirmation workflow
+
+C) Domain Model Highlights
+- User-centric core with role overlays (customer/trainer/admin)
+- Payments as transactional backbone for membership and bookings
+- Notification model as cross-cutting integration mechanism
+
+D) Process Integrity Controls
+- Transaction blocks for multi-table updates
+- state transitions for payment/membership/booking
+- partial idempotency in webhook handling
+
+E) Identified Improvement Areas (if asked in class)
+- Fully normalize duplicate endpoints and remove deprecated handlers
+- Move all hardcoded secrets and role ID assumptions to environment/config
+- Standardize status enums across all flows
+- Add formal service layer and repository pattern for maintainability
+- Add automated tests for critical payment and verification flows
+
+
+====================================================================
+16) SUMMARY
+====================================================================
+VersoGym is a comprehensive gym platform with integrated authentication, role-based operations, customer fitness workflows, social engagement, and payment-backed membership/booking pipelines. The strongest implementation pattern is centralized action handling via `api.php` and admin control via `admindash.php`, with notifications and transactional DB updates connecting all modules.
+
+For System Analysis and Design purposes, this system can be documented as a full-stack, role-driven, event-notified gym management information system with both operational (admin/trainer) and customer experience modules, plus secure onboarding and payment verification controls.
+
+
+====================================================================
+17) HOW TO USE THE SYSTEM (ROLE-BASED USER GUIDE)
+====================================================================
+
+This section explains practical usage steps for each actor group in VersoGym.
+
+17.1 CUSTOMER USER GUIDE
+--------------------------------------------------
+Goal: Register, verify account, complete profile, buy membership, and use member features.
+
+A) First-time account setup
+1. Open `index.php` and click Login/Register.
+2. Register using:
+  - Local email + password (OTP verification), or
+  - Google sign-in.
+3. Verify account:
+  - Local: enter OTP from email in `verify_otp.php`.
+  - Google: complete code/link verification in Google verification page.
+4. Complete profile setup in `register.php` (name, age, gender, goals, photo).
+
+B) Logging in and accessing dashboard
+1. Login via `login.php`.
+2. If role is customer, system redirects to `customerdash.php`.
+3. Dashboard loads user state through `api.php?action=get_dashboard_essentials`.
+
+C) Customer daily usage
+1. Dashboard view:
+  - Check stats, streak, and notifications.
+2. Schedule:
+  - Add workouts (title, date, time, type, recurrence).
+  - Mark workouts completed.
+  - Clear progress history if needed.
+3. Membership:
+  - Choose plan/package.
+  - Submit GCash/manual payment details and required proof.
+  - Wait for admin confirmation when status is pending.
+4. Booking:
+  - Select trainer, date, and time.
+  - Submit booking + payment reference/proof.
+  - Monitor booking status (Pending/Confirmed/Declined/etc.).
+5. Feed and social:
+  - Post with visibility (community/buddies/me).
+  - Like/comment on posts.
+6. Chat:
+  - Chat with admin and trainer contacts allowed by system rules.
+  - Mark messages read; block users if needed.
+7. BMI:
+  - Enter height/weight and save BMI history.
+8. Student discount:
+  - Upload student proof.
+  - Wait for admin approval/rejection notification.
+
+D) Common customer outcomes
+- If membership is inactive, premium features can be locked.
+- Payment and booking approvals are not instant in manual confirmation flow.
+- Real-time updates are received through SSE (notifications/chat).
+
+
+17.2 TRAINER USER GUIDE
+--------------------------------------------------
+Goal: Manage client bookings/sessions, communicate with clients/admin, and track performance.
+
+A) Login and access
+1. Login using trainer account credentials.
+2. System redirects trainer to `trainerdash/trainerdashboard.php`.
+
+B) Main trainer operations
+1. Dashboard metrics:
+  - View client count, upcoming sessions, monthly earnings, satisfaction.
+2. Booking management:
+  - Review pending requests.
+  - Accept, decline, cancel, or reschedule sessions.
+  - Add notes when status is changed.
+3. Notifications:
+  - Receive updates for new requests and system events.
+4. Chat:
+  - Communicate with assigned/eligible customers and admins.
+5. Profile updates:
+  - Update specialty and trainer bio.
+6. Performance report:
+  - Review completion rate, revenue trends, and demographics.
+
+C) Trainer process responsibility
+- Booking approval is trainer-owned in current design.
+- Once confirmed, customer is notified, and buddy linkage can be auto-created.
+
+
+17.3 ADMIN USER GUIDE
+--------------------------------------------------
+Goal: Operate the whole platform (users, payments, plans, moderation, reports).
+
+A) Login and access
+1. Login with admin credentials.
+2. System redirects to `admindash.php`.
+
+B) Daily admin workflow
+1. Open dashboard data:
+  - Monitor users, payments, bookings, contact messages, notifications.
+2. Payment operations:
+  - Review pending payments.
+  - Confirm valid payments to activate memberships.
+  - Process refunds (PayMongo or manual with proof).
+3. Student discount operations:
+  - Approve/reject student proofs and manual verification requests.
+4. Content/community moderation:
+  - Edit/delete feed posts.
+  - Review user reports.
+  - Ban users when needed.
+5. Booking and attendance operations:
+  - Maintain booking records (metadata-level admin operations).
+  - Log member and walk-in check-ins.
+6. Plan/catalog maintenance:
+  - Add/update/delete plans in `plans` table.
+7. Communications:
+  - Chat with users/trainers.
+  - Broadcast notifications to customer base.
+8. Reports and analytics:
+  - Review signup/revenue/plan distribution trends.
+  - Export CSV reports (`action=export_report`).
+
+C) Admin control boundaries
+- Admin controls payment activation and refund lifecycle.
+- Trainer controls booking acceptance/decline decisions.
+- Admin remains monitoring and governance authority across all modules.
+
+
+17.4 QUICK ROLE COMPARISON (FOR PRESENTATION)
+--------------------------------------------------
+Customer:
+- Uses fitness/member features (workouts, booking, membership, social, chat, BMI).
+
+Trainer:
+- Uses training operations features (session decisions, trainer profile, client chat, metrics).
+
+Admin:
+- Uses governance and operations features (payments, user control, plans, moderation, analytics, reports).
+
+
+17.5 RECOMMENDED DEMO FLOW (SAD DEFENSE)
+--------------------------------------------------
+Use this sequence when demonstrating the system:
+1. Customer registers -> verifies -> logs in.
+2. Customer submits membership payment.
+3. Admin confirms payment -> membership becomes active.
+4. Customer books trainer session.
+5. Trainer confirms booking.
+6. Customer/trainer exchange chat and notifications appear in real time.
+7. Admin opens analytics and exports report.
+
+This flow clearly demonstrates end-to-end interaction across all three major roles.

@@ -1,0 +1,293 @@
+ :root {
+        --background-dark: #0c0a09;
+        --background-light: #f7f7f7;
+        --text-dark-primary: #f8fafc; /* slate 50 */
+        --text-dark-secondary: #94a3b8; /* slate 400 */
+        --text-light-primary: #0f172a; /* slate 900 */
+        --text-light-secondary: #64748b; /* slate 500 */
+        --glass-bg-dark: rgba(28, 25, 23, 0.6);
+        --glass-bg-light: rgba(255, 255, 255, 0.7);
+        --glass-border-dark: rgba(255, 255, 255, 0.1);
+        --glass-border-light: rgba(0, 0, 0, 0.05);
+        --card-bg-dark: rgba(41, 37, 36, 0.5);
+        --card-bg-light: #ffffff;
+        --notification-border-light: #e5e7eb;
+    }
+    html {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.5s ease;
+        overflow-x: hidden; /* Prevent horizontal scroll from spotlight */
+    }
+    .dark body {
+        background-color: var(--background-dark);
+    }
+    body {
+        background-color: var(--background-light);
+        color: var(--text-light-primary);
+    }
+    .spotlight-bg::before {
+        content: '';
+        position: fixed; /* Use fixed to cover viewport */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+        transition: background 0.5s ease;
+    }
+    .dark .spotlight-bg::before {
+        background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(249, 115, 22, 0.1) 0%, rgba(12, 10, 9, 0) 60%);
+        animation: pulse-bg 15s infinite alternate;
+    }
+    .light .spotlight-bg::before {
+        background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(249, 115, 22, 0.05) 0%, rgba(247, 247, 247, 0) 60%);
+        animation: pulse-bg 15s infinite alternate;
+    }
+    @keyframes pulse-bg {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(1.1); opacity: 1; }
+    }
+    .glassmorphism {
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+    .dark .glassmorphism {
+        background-color: rgba(44, 37, 27, 0.658); /* slate 800 with transparency */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .light .glassmorphism {
+        background-color: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(229, 231, 235, 1);
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        transition: color 0.3s ease;
+    }
+    .orange-gradient-text {
+        background: -webkit-linear-gradient(45deg, #f97316, #fb923c, #fdba74);
+        background: linear-gradient(45deg, #f97316, #fb923c, #fdba74);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+    .progress-ring-circle {
+        transition: stroke-dashoffset 0.5s ease-in-out;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+    }
+    .orange-gradient-bg {
+        background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;  /* IE and legacy Edge */
+    }
+    @supports (scrollbar-width: none) {
+        .scrollbar-hide {
+            scrollbar-width: none;
+        }
+    }
+    .theme-switch-wrapper {
+        display: flex;
+        align-items: center;
+    }
+    .theme-switch {
+        display: inline-block;
+        height: 24px;
+        position: relative;
+        width: 48px;
+    }
+    .theme-switch input {
+        display:none;
+    }
+    .slider {
+        background-color: #a8a29e;
+        bottom: 0;
+        cursor: pointer;
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        transition: .4s;
+        border-radius: 24px;
+    }
+    .dark .slider {
+        background-color: #4b5563;
+    }
+    .slider:before {
+        background-color: #fff;
+        bottom: 2px;
+        content: "";
+        height: 20px;
+        left: 2px;
+        position: absolute;
+        transition: .4s;
+        width: 20px;
+        border-radius: 50%;
+    }
+    input:checked + .slider {
+        background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+    input:checked + .slider:before {
+        transform: translateX(24px);
+    }
+    .toggle-icon {
+        color: #a3a3a3;transition: color 0.3s ease;
+    }
+    .light .toggle-icon {
+        color: #a8a29e;}
+    .toggle-icon.active {
+        color: #f97316;}
+    .nav-link {
+        color: var(--text-light-secondary); /* Default light mode text */
+    }
+    .dark .nav-link {
+        color: var(--text-dark-secondary); /* Dark mode text */
+    }
+    .nav-link:hover {
+        color: var(--text-light-primary); /* Darker text on hover in light mode */
+        background-color: rgba(0, 0, 0, 0.05); /* Subtle background on hover in light mode */
+    }
+    .dark .nav-link:hover {
+        color: var(--text-dark-primary); /* Lighter text on hover in dark mode */
+        background-color: rgba(255, 255, 255, 0.05); /* Subtle background on hover in dark mode */
+    }
+    .nav-link.active {
+        color: #f97316; /* Primary color text for active link in light mode */
+        background-color: rgba(249, 115, 22, 0.1); /* Light primary background for active link in light mode */
+    }
+    .dark .nav-link.active {
+        color: #ffffff; /* White text for active link in dark mode */
+        background-color: rgba(249, 115, 22, 0.2); /* Darker primary background for active link in dark mode */
+    }
+    .dark .nav-link.active .material-symbols-outlined {
+        color: #fb923c;
+    }
+    .light .nav-link.active .material-symbols-outlined {
+        color: #f97316;
+    }
+    /* .card-item { */
+    /*     background-color: var(--card-bg-light); */
+    /*     transition: background-color 0.5s ease; */
+    /* } */
+    .dark .card-item {
+        background-color: var(--card-bg-dark);
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;  /* IE and legacy Edge */
+    }
+    @supports (scrollbar-width: none) {
+        .scrollbar-hide {
+            scrollbar-width: none;
+        }
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    /* Additional styling for chat dropdowns */
+    .user-item.selected {
+        background-color: rgba(249, 115, 22, 0.1);
+        border: 1px solid rgba(249, 115, 22, 0.5);
+    }
+    .group .dropdown {
+        display: none;
+    }
+    .group:hover .dropdown, .group:focus-within .dropdown {
+        display: block;
+    }
+    /* Membership modal styles */
+    #payment-modal, #active-membership-view, #gym-fees-modal, #purchase-success-modal { display: none; }
+    .tier-option:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+    .tier-option.selected {
+        border-color: #f97316;
+        background-color: rgba(249, 115, 22, 0.1);
+    }
+    /* Notification specific styles */
+    .notification-item {
+        border-color: transparent;
+        transition: border-color 0.5s ease;
+    }
+    .light .notification-item {
+        border: 1px solid var(--notification-border-light);
+    }
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .filter-btn-active {
+        /* Tailwind equivalents: bg-orange-500, text-white, shadow-md */
+        background-color: #f97316;
+        color: #ffffff;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .filter-btn-inactive {
+        /* Tailwind equivalents: bg-stone-100, text-stone-600, hover:bg-stone-200 */
+        background-color: #f5f5f4;
+        color: #525252;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .filter-btn-inactive:hover {
+        background-color: #e7e5e4;
+    }
+    .dark .filter-btn-inactive {
+        /* dark:bg-stone-800/50, dark:text-stone-300 */
+        background-color: rgba(39, 39, 42, 0.5);
+        color: #d4d4d8;
+    }
+    .dark .filter-btn-inactive:hover {
+        background-color: rgba(55, 55, 61, 0.5);
+    }
+    /* Profile UI no 2 - edit form input styles */
+    .edit-form-input {
+        /* Enhanced Glassmorphism Effect */
+        background-color: rgba(28, 25, 23, 0.5); /* More transparent */
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #f2f2f2; /* Light text for dark background */
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.3); /* Inner shadow for depth */
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .edit-form-input:focus {
+        /* Cleaner focus state */
+        border-color: #f97316;
+        outline: none;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.3), 0 0 0 3px rgba(249, 115, 22, 0.4);
+    }
+
+    /* Fix for Date and Time input text and picker icon color in dark mode */
+    .edit-form-input[type="date"],
+    .edit-form-input[type="time"] {
+        color-scheme: dark; /* Hint to the browser to use a dark theme for the picker UI */
+    }
+
+    .edit-form-input::-webkit-calendar-picker-indicator {
+        /* Invert the color of the calendar/clock icon to make it white */
+        filter: invert(1);
+    }
+
+    /* Loading indicator styles */
+    #loading-indicator {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+    }

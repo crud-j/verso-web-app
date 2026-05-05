@@ -1,0 +1,68 @@
+Trainer Dashboard — Section-by-Section Explanation
+
+Overview
+- Purpose: Describe the Trainer Dashboard UI, features, and typical flows so trainers understand navigation and actions.
+- Files referenced: trainerdashboard.php, get_sessions_for_month.php, get_trainer_notifications.php
+
+Topbar & Header
+- Profile area: Displays trainer name, email and avatar pulled from session variables (user identity and quick account access).
+- Notifications: Bell/dropdown lists notifications from the `notifications` table. The trainer can read items and see timestamps and read/unread state. Notifications are fetched via `get_trainer_notifications.php` which returns JSON.
+- Quick stats: Metric cards (upcoming sessions, rating average, earnings snapshot) present at-a-glance information computed by server queries.
+
+Navigation & Layout
+- Sidebar/Menu: Primary navigation sections (Dashboard, Bookings, Clients, Schedule, Settings). Use these to switch between overview and detailed pages.
+- Responsive notes: Layout uses Tailwind + custom CSS; fonts and icons loaded in the page head.
+
+Main Dashboard Panels
+- Sessions overview / Calendar snapshot: Month view highlights confirmed session dates. The calendar queries `get_sessions_for_month.php?month=...&year=...` which returns dates where booking `status = 'Confirmed'`.
+- Bookings list & actions: Each booking row shows title, client, date/time, and available actions. Supported POST actions in `trainerdashboard.php` include:
+  - `accept` — sets booking status to `Confirmed` and notifies the user.
+  - `decline` — sets booking status to `Declined` and notifies the user.
+  - `cancel` — sets booking status to `Cancelled` and notifies the user.
+  - `reschedule` — accepts `new_date` and `new_time`, updates the booking, and notifies the user.
+- Blocking time: Trainers can block unavailable slots via `block_time`. The backend stores blocks in the `trainer_blocked_times` table to prevent double-booking.
+
+Profile Management
+- Edit profile: `save_profile` validates `full_name`, `specialty`, and `bio`, supports uploading a `profile_picture` (max 5MB, JPG/PNG/WEBP), and updates `users` and `trainers` in a DB transaction. Success and error messages are shown through session flash variables.
+
+Clients, Ratings & Reviews
+- Ratings summary: The page fetches average rating and recent feedback from `trainer_ratings`. Explains `trainer_rating_average` and `trainer_rating_count` and the origin of reviewer names.
+- Client deduplication: Front-end JS creates `trainerKnownClients` and `trainerKnownBookings` from bookings responses for use in selectors and filters.
+
+Data Flows & APIs
+- AJAX endpoints: `get_sessions_for_month.php` and `get_trainer_notifications.php` return JSON used by client-side widgets.
+- CSRF token: A session CSRF token is exposed to JS as `trainerCsrfToken` for safe POSTs.
+- Notifications: Booking updates call `create_notification()` to inform customers; notification creation is server-side.
+
+Charts, Reports & Phase-2 Placeholders
+- Charts: `Chart.js` is included; color constants and placeholders exist for booking, demographics, and revenue charts.
+- Phase 2 features: `TRAINER_PHASE2_ENDPOINT` and `trainerPhase2State` are placeholders for templates, progress notes, workload view, and earnings snapshots.
+
+Common Trainer Workflows (step-by-step)
+- Accept a booking: Select booking → click `Accept` → server updates status to `Confirmed` → `create_notification()` informs the client.
+- Reschedule: Choose `new_date`/`new_time` → send `reschedule` → DB updates and client notified.
+- Block time: Submit date and start/end times → server inserts into `trainer_blocked_times` → block appears on schedule.
+- Update profile: Edit fields and optionally upload picture → submit `save_profile` → transaction updates `users` and `trainers` tables → show success message.
+
+Presentation Tips (what to emphasize)
+- For each action explain the trainer benefit: avoid no-shows, manage workload, improve client communication.
+- Highlight server-side validation (file types, sizes, length checks) and role-based access (`$_SESSION['role'] === 'trainer'`).
+- When demonstrating the calendar, show the network request to `get_sessions_for_month.php` and interpret returned results live.
+
+Troubleshooting (quick checks)
+- Missing session on calendar: Verify booking `status` equals `Confirmed` in DB.
+- Image upload issues: Check file size, MIME type, and `uploads/avatars` permissions.
+- Notifications missing: Confirm `create_notification()` executed and rows exist in `notifications` table; inspect `get_trainer_notifications.php` response.
+- Permission error: Confirm `$_SESSION['role']` is set to `trainer` and `user_id` is present.
+
+Short Narration Script (timed)
+- Intro (10s): "This is your Trainer Dashboard—overview of schedule, bookings, and profile."
+- Notifications & Topbar (20s): "Notifications keep you informed—click to view details or jump to a booking."
+- Calendar & Sessions (40s): "Month view highlights confirmed bookings fetched from the server."
+- Booking Actions (60s): "Accept, reschedule, decline, or cancel bookings; each action updates the DB and notifies clients."
+- Profile & Settings (30s): "Update your bio and picture—validation prevents bad uploads."
+- Wrap-up (15s): "Coming soon: progress notes, templates, workload, and detailed earnings."
+
+End — Notes and Next Steps
+- File references: trainerdashboard.php, get_sessions_for_month.php, get_trainer_notifications.php
+- I can also generate a printable handout, a speaker script timed to your video length, or an annotated slide deck. Tell me which you prefer next.

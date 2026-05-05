@@ -1,0 +1,1153 @@
+# This file is for logging errors related to the Gemini Chatbot API.
+[2025-11-17 04:45:32] Gemini API Error (HTTP 404): models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | Full Response: {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+[2025-11-17 04:49:10] Script start. Validating environment and request...
+[2025-11-17 04:49:10] CORS check passed.
+[2025-11-17 04:49:10] Request method check passed.
+[2025-11-17 04:49:10] API key check passed.
+[2025-11-17 04:49:10] Rate limit check passed.
+[2025-11-17 04:49:10] Processing request body...
+[2025-11-17 04:49:10] JSON body decoded successfully.
+[2025-11-17 04:49:10] CSRF token validated.
+[2025-11-17 04:49:10] Prompt sanitized and validated.
+[2025-11-17 04:49:10] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:162: Undefined variable $system_instruction
+[2025-11-17 04:49:10] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:163: Undefined variable $contents
+[2025-11-17 04:49:10] Executing cURL request...
+[2025-11-17 04:49:10] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:187: Undefined variable $response
+[2025-11-17 04:49:10] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:194: Undefined variable $response
+[2025-11-17 04:49:52] Script start. Validating environment and request...
+[2025-11-17 04:49:52] CORS check passed.
+[2025-11-17 04:49:52] Request method check passed.
+[2025-11-17 04:49:52] API key check passed.
+[2025-11-17 04:49:52] Rate limit check passed.
+[2025-11-17 04:49:52] Processing request body...
+[2025-11-17 04:49:52] JSON body decoded successfully.
+[2025-11-17 04:49:52] CSRF token validated.
+[2025-11-17 04:49:52] Prompt sanitized and validated.
+[2025-11-17 04:49:52] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:162: Undefined variable $system_instruction
+[2025-11-17 04:49:52] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:163: Undefined variable $contents
+[2025-11-17 04:49:52] Executing cURL request...
+[2025-11-17 04:49:52] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:187: Undefined variable $response
+[2025-11-17 04:49:52] Error [2] in C:\xampp\htdocs\VERSOGYMWEB\chat_bot_services\customerdash-chatbot\gemini-chatbot.php:194: Undefined variable $response
+[2025-11-17 05:28:28] Script start. Validating environment and request...
+[2025-11-17 05:28:28] CORS check passed.
+[2025-11-17 05:28:28] Request method check passed.
+[2025-11-17 05:28:28] API key check passed.
+[2025-11-17 05:28:28] Rate limit check passed.
+[2025-11-17 05:28:28] Processing request body...
+[2025-11-17 05:28:28] JSON body decoded successfully.
+[2025-11-17 05:28:28] CSRF token validated.
+[2025-11-17 05:28:28] Prompt sanitized and validated.
+[2025-11-17 05:28:28] Executing cURL request...
+[2025-11-17 05:28:30] Received HTTP 404 from Gemini API.
+[2025-11-17 05:28:30] Gemini API Error (HTTP 404): models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | Full Response: {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+[2025-11-17 05:28:40] Script start. Validating environment and request...
+[2025-11-17 05:28:40] CORS check passed.
+[2025-11-17 05:28:40] Request method check passed.
+[2025-11-17 05:28:40] API key check passed.
+[2025-11-17 05:28:40] Rate limit check passed.
+[2025-11-17 05:28:40] Processing request body...
+[2025-11-17 05:28:40] JSON body decoded successfully.
+[2025-11-17 05:28:40] CSRF token validated.
+[2025-11-17 05:28:40] Prompt sanitized and validated.
+[2025-11-17 05:28:40] Executing cURL request...
+[2025-11-17 05:28:41] Received HTTP 404 from Gemini API.
+[2025-11-17 05:28:41] Gemini API Error (HTTP 404): models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | Full Response: {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+[2025-11-17 05:35:59] Script start. Validating environment and request...
+[2025-11-17 05:35:59] CORS check passed.
+[2025-11-17 05:35:59] Request method check passed.
+[2025-11-17 05:35:59] API key check passed.
+[2025-11-17 05:35:59] Rate limit check passed.
+[2025-11-17 05:35:59] Processing request body...
+[2025-11-17 05:35:59] JSON body decoded successfully.
+[2025-11-17 05:35:59] CSRF token validated.
+[2025-11-17 05:35:59] Prompt sanitized and validated.
+[2025-11-17 05:35:59] Executing cURL request...
+[2025-11-17 05:36:01] Received HTTP 200 from Gemini API.
+[2025-11-17 05:36:40] Script start. Validating environment and request...
+[2025-11-17 05:36:40] CORS check passed.
+[2025-11-17 05:36:40] Request method check passed.
+[2025-11-17 05:36:40] API key check passed.
+[2025-11-17 05:36:40] Rate limit check passed.
+[2025-11-17 05:36:40] Processing request body...
+[2025-11-17 05:36:40] JSON body decoded successfully.
+[2025-11-17 05:36:40] CSRF token validated.
+[2025-11-17 05:36:40] Prompt sanitized and validated.
+[2025-11-17 05:36:40] Executing cURL request...
+[2025-11-17 05:36:43] Received HTTP 200 from Gemini API.
+[2025-11-17 05:37:29] Script start. Validating environment and request...
+[2025-11-17 05:37:29] CORS check passed.
+[2025-11-17 05:37:29] Request method check passed.
+[2025-11-17 05:37:29] API key check passed.
+[2025-11-17 05:37:29] Rate limit check passed.
+[2025-11-17 05:37:29] Processing request body...
+[2025-11-17 05:37:29] JSON body decoded successfully.
+[2025-11-17 05:37:29] CSRF token validated.
+[2025-11-17 05:37:29] Prompt sanitized and validated.
+[2025-11-17 05:37:29] Executing cURL request...
+[2025-11-17 05:37:32] Received HTTP 200 from Gemini API.
+[2025-11-17 05:38:03] Script start. Validating environment and request...
+[2025-11-17 05:38:03] CORS check passed.
+[2025-11-17 05:38:03] Request method check passed.
+[2025-11-17 05:38:03] API key check passed.
+[2025-11-17 05:38:03] Rate limit check passed.
+[2025-11-17 05:38:03] Processing request body...
+[2025-11-17 05:38:03] JSON body decoded successfully.
+[2025-11-17 05:38:03] CSRF token validated.
+[2025-11-17 05:38:03] Prompt sanitized and validated.
+[2025-11-17 05:38:03] Executing cURL request...
+[2025-11-17 05:38:06] Received HTTP 200 from Gemini API.
+[2025-11-17 05:42:19] Script start. Validating environment and request...
+[2025-11-17 05:42:19] CORS check passed.
+[2025-11-17 05:42:19] Request method check passed.
+[2025-11-17 05:42:19] API key check passed.
+[2025-11-17 05:42:19] Rate limit check passed.
+[2025-11-17 05:42:19] Processing request body...
+[2025-11-17 05:42:19] JSON body decoded successfully.
+[2025-11-17 05:42:19] CSRF token validated.
+[2025-11-17 05:42:19] Prompt sanitized and validated.
+[2025-11-17 05:42:19] Executing cURL request...
+[2025-11-17 05:42:21] Received HTTP 200 from Gemini API.
+[2025-11-17 05:42:34] Script start. Validating environment and request...
+[2025-11-17 05:42:34] CORS check passed.
+[2025-11-17 05:42:34] Request method check passed.
+[2025-11-17 05:42:34] API key check passed.
+[2025-11-17 05:42:34] Rate limit check passed.
+[2025-11-17 05:42:34] Processing request body...
+[2025-11-17 05:42:34] JSON body decoded successfully.
+[2025-11-17 05:42:34] CSRF token validated.
+[2025-11-17 05:42:34] Prompt sanitized and validated.
+[2025-11-17 05:42:34] Executing cURL request...
+[2025-11-17 05:42:36] Received HTTP 200 from Gemini API.
+[2025-11-17 06:03:52] Script start. Validating environment and request...
+[2025-11-17 06:03:52] CORS check passed.
+[2025-11-17 06:03:52] Request method check passed.
+[2025-11-17 06:03:52] API key check passed.
+[2025-11-17 06:03:52] Rate limit check passed.
+[2025-11-17 06:03:52] Processing request body...
+[2025-11-17 06:03:52] JSON body decoded successfully.
+[2025-11-17 06:03:52] CSRF token validated.
+[2025-11-17 06:03:52] Prompt sanitized and validated.
+[2025-11-17 06:03:52] Executing cURL request...
+[2025-11-17 06:03:56] Received HTTP 200 from Gemini API.
+[2025-11-17 06:04:19] Script start. Validating environment and request...
+[2025-11-17 06:04:19] CORS check passed.
+[2025-11-17 06:04:19] Request method check passed.
+[2025-11-17 06:04:19] API key check passed.
+[2025-11-17 06:04:19] Rate limit check passed.
+[2025-11-17 06:04:19] Processing request body...
+[2025-11-17 06:04:19] JSON body decoded successfully.
+[2025-11-17 06:04:19] CSRF token validated.
+[2025-11-17 06:04:19] Prompt sanitized and validated.
+[2025-11-17 06:04:19] Executing cURL request...
+[2025-11-17 06:04:24] Received HTTP 200 from Gemini API.
+[2025-11-17 06:05:12] Script start. Validating environment and request...
+[2025-11-17 06:05:12] CORS check passed.
+[2025-11-17 06:05:12] Request method check passed.
+[2025-11-17 06:05:12] API key check passed.
+[2025-11-17 06:05:12] Rate limit check passed.
+[2025-11-17 06:05:12] Processing request body...
+[2025-11-17 06:05:12] JSON body decoded successfully.
+[2025-11-17 06:05:12] CSRF token validated.
+[2025-11-17 06:05:12] Prompt sanitized and validated.
+[2025-11-17 06:05:12] Executing cURL request...
+[2025-11-17 06:05:14] Received HTTP 200 from Gemini API.
+[2025-11-17 06:05:45] Script start. Validating environment and request...
+[2025-11-17 06:05:45] CORS check passed.
+[2025-11-17 06:05:45] Request method check passed.
+[2025-11-17 06:05:45] API key check passed.
+[2025-11-17 06:05:45] Rate limit check passed.
+[2025-11-17 06:05:45] Processing request body...
+[2025-11-17 06:05:45] JSON body decoded successfully.
+[2025-11-17 06:05:45] CSRF token validated.
+[2025-11-17 06:05:45] Prompt sanitized and validated.
+[2025-11-17 06:05:45] Executing cURL request...
+[2025-11-17 06:05:48] Received HTTP 200 from Gemini API.
+[2025-11-17 06:11:24] Script start. Validating environment and request...
+[2025-11-17 06:11:24] CORS check passed.
+[2025-11-17 06:11:24] Request method check passed.
+[2025-11-17 06:11:24] API key check passed.
+[2025-11-17 06:11:24] Rate limit check passed.
+[2025-11-17 06:11:24] Processing request body...
+[2025-11-17 06:11:24] JSON body decoded successfully.
+[2025-11-17 06:11:24] CSRF token validated.
+[2025-11-17 06:11:24] Prompt sanitized and validated.
+[2025-11-17 06:11:24] Executing cURL request...
+[2025-11-17 06:11:27] Received HTTP 200 from Gemini API.
+[2025-11-17 06:13:04] Script start. Validating environment and request...
+[2025-11-17 06:13:04] CORS check passed.
+[2025-11-17 06:13:04] Request method check passed.
+[2025-11-17 06:13:04] API key check passed.
+[2025-11-17 06:13:04] Rate limit check passed.
+[2025-11-17 06:13:04] Processing request body...
+[2025-11-17 06:13:04] JSON body decoded successfully.
+[2025-11-17 06:13:04] CSRF token validated.
+[2025-11-17 06:13:04] Prompt sanitized and validated.
+[2025-11-17 06:13:04] Executing cURL request...
+[2025-11-17 06:13:06] Received HTTP 200 from Gemini API.
+[2025-11-18 06:03:05] Script start. Validating environment and request...
+[2025-11-18 06:03:05] CORS check passed.
+[2025-11-18 06:03:05] Request method check passed.
+[2025-11-18 06:03:05] API key check passed.
+[2025-11-18 06:03:05] Rate limit check passed.
+[2025-11-18 06:03:05] Processing request body...
+[2025-11-18 06:03:05] JSON body decoded successfully.
+[2025-11-18 06:03:05] CSRF token validated.
+[2025-11-18 06:03:05] Prompt sanitized and validated.
+[2025-11-18 06:03:05] Executing cURL request...
+[2025-11-18 06:03:09] Received HTTP 200 from Gemini API.
+[2025-11-18 06:03:24] Script start. Validating environment and request...
+[2025-11-18 06:03:24] CORS check passed.
+[2025-11-18 06:03:24] Request method check passed.
+[2025-11-18 06:03:24] API key check passed.
+[2025-11-18 06:03:24] Rate limit check passed.
+[2025-11-18 06:03:24] Processing request body...
+[2025-11-18 06:03:24] JSON body decoded successfully.
+[2025-11-18 06:03:24] CSRF token validated.
+[2025-11-18 06:03:24] Prompt sanitized and validated.
+[2025-11-18 06:03:24] Executing cURL request...
+[2025-11-18 06:03:27] Received HTTP 200 from Gemini API.
+[2025-11-18 06:04:23] Script start. Validating environment and request...
+[2025-11-18 06:04:23] CORS check passed.
+[2025-11-18 06:04:23] Request method check passed.
+[2025-11-18 06:04:23] API key check passed.
+[2025-11-18 06:04:23] Rate limit check passed.
+[2025-11-18 06:04:23] Processing request body...
+[2025-11-18 06:04:23] JSON body decoded successfully.
+[2025-11-18 06:04:23] CSRF token validated.
+[2025-11-18 06:04:23] Prompt sanitized and validated.
+[2025-11-18 06:04:23] Executing cURL request...
+[2025-11-18 06:04:28] Received HTTP 200 from Gemini API.
+[2025-11-18 06:04:40] Script start. Validating environment and request...
+[2025-11-18 06:04:40] CORS check passed.
+[2025-11-18 06:04:40] Request method check passed.
+[2025-11-18 06:04:40] API key check passed.
+[2025-11-18 06:04:40] Rate limit check passed.
+[2025-11-18 06:04:40] Processing request body...
+[2025-11-18 06:04:40] JSON body decoded successfully.
+[2025-11-18 06:04:40] CSRF token validated.
+[2025-11-18 06:04:40] Prompt sanitized and validated.
+[2025-11-18 06:04:40] Executing cURL request...
+[2025-11-18 06:04:42] Received HTTP 200 from Gemini API.
+[2025-11-18 06:05:27] Script start. Validating environment and request...
+[2025-11-18 06:05:27] CORS check passed.
+[2025-11-18 06:05:27] Request method check passed.
+[2025-11-18 06:05:27] API key check passed.
+[2025-11-18 06:05:27] Rate limit check passed.
+[2025-11-18 06:05:27] Processing request body...
+[2025-11-18 06:05:27] JSON body decoded successfully.
+[2025-11-18 06:05:27] CSRF token validated.
+[2025-11-18 06:05:27] Prompt sanitized and validated.
+[2025-11-18 06:05:27] Executing cURL request...
+[2025-11-18 06:05:30] Received HTTP 200 from Gemini API.
+[2025-11-22 00:35:00] Script start. Validating environment and request...
+[2025-11-22 00:35:00] CORS check passed.
+[2025-11-22 00:35:00] Request method check passed.
+[2025-11-22 00:35:00] API key check passed.
+[2025-11-22 00:35:00] Rate limit check passed.
+[2025-11-22 00:35:00] Processing request body...
+[2025-11-22 00:35:00] JSON body decoded successfully.
+[2025-11-22 00:35:00] CSRF token validated.
+[2025-11-22 00:35:00] Prompt sanitized and validated.
+[2025-11-22 00:35:00] Executing cURL request...
+[2025-11-22 00:35:02] Received HTTP 200 from Gemini API.
+[2025-11-22 00:37:56] Script start. Validating environment and request...
+[2025-11-22 00:37:56] CORS check passed.
+[2025-11-22 00:37:56] Request method check passed.
+[2025-11-22 00:37:56] API key check passed.
+[2025-11-22 00:37:56] Rate limit check passed.
+[2025-11-22 00:37:56] Processing request body...
+[2025-11-22 00:37:56] JSON body decoded successfully.
+[2025-11-22 00:37:56] CSRF token validated.
+[2025-11-22 00:37:56] Prompt sanitized and validated.
+[2025-11-22 00:37:56] Executing cURL request...
+[2025-11-22 00:38:00] Received HTTP 200 from Gemini API.
+[2025-11-22 00:42:14] Script start. Validating environment and request...
+[2025-11-22 00:42:14] CORS check passed.
+[2025-11-22 00:42:14] Request method check passed.
+[2025-11-22 00:42:14] API key check passed.
+[2025-11-22 00:42:14] Rate limit check passed.
+[2025-11-22 00:42:14] Processing request body...
+[2025-11-22 00:42:14] JSON body decoded successfully.
+[2025-11-22 00:42:14] CSRF token validated.
+[2025-11-22 00:42:14] Prompt sanitized and validated.
+[2025-11-22 00:42:14] Executing cURL request...
+[2025-11-22 00:42:16] Received HTTP 200 from Gemini API.
+[2025-11-22 00:42:27] Script start. Validating environment and request...
+[2025-11-22 00:42:27] CORS check passed.
+[2025-11-22 00:42:27] Request method check passed.
+[2025-11-22 00:42:27] API key check passed.
+[2025-11-22 00:42:27] Rate limit check passed.
+[2025-11-22 00:42:27] Processing request body...
+[2025-11-22 00:42:27] JSON body decoded successfully.
+[2025-11-22 00:42:27] CSRF token validated.
+[2025-11-22 00:42:27] Prompt sanitized and validated.
+[2025-11-22 00:42:27] Executing cURL request...
+[2025-11-22 00:42:31] Received HTTP 200 from Gemini API.
+[2025-11-22 00:42:44] Script start. Validating environment and request...
+[2025-11-22 00:42:44] CORS check passed.
+[2025-11-22 00:42:44] Request method check passed.
+[2025-11-22 00:42:44] API key check passed.
+[2025-11-22 00:42:44] Rate limit check passed.
+[2025-11-22 00:42:44] Processing request body...
+[2025-11-22 00:42:44] JSON body decoded successfully.
+[2025-11-22 00:42:44] CSRF token validated.
+[2025-11-22 00:42:44] Prompt sanitized and validated.
+[2025-11-22 00:42:44] Executing cURL request...
+[2025-11-22 00:42:50] Received HTTP 200 from Gemini API.
+[2025-11-22 00:44:55] Script start. Validating environment and request...
+[2025-11-22 00:44:55] CORS check passed.
+[2025-11-22 00:44:55] Request method check passed.
+[2025-11-22 00:44:55] API key check passed.
+[2025-11-22 00:44:55] Rate limit check passed.
+[2025-11-22 00:44:55] Processing request body...
+[2025-11-22 00:44:55] JSON body decoded successfully.
+[2025-11-22 00:44:55] CSRF token validated.
+[2025-11-22 00:44:55] Prompt sanitized and validated.
+[2025-11-22 00:44:55] Executing cURL request...
+[2025-11-22 00:45:01] Received HTTP 200 from Gemini API.
+[2025-11-22 02:19:37] Script start. Validating environment and request...
+[2025-11-22 02:19:37] CORS check passed.
+[2025-11-22 02:19:37] Request method check passed.
+[2025-11-22 02:19:37] API key check passed.
+[2025-11-22 02:19:37] Rate limit check passed.
+[2025-11-22 02:19:37] Processing request body...
+[2025-11-22 02:19:37] JSON body decoded successfully.
+[2025-11-22 02:19:37] CSRF token validated.
+[2025-11-22 02:19:37] Prompt sanitized and validated.
+[2025-11-22 02:19:37] Executing cURL request...
+[2025-11-22 02:19:42] Received HTTP 200 from Gemini API.
+[2025-11-22 02:19:59] Script start. Validating environment and request...
+[2025-11-22 02:19:59] CORS check passed.
+[2025-11-22 02:19:59] Request method check passed.
+[2025-11-22 02:19:59] API key check passed.
+[2025-11-22 02:19:59] Rate limit check passed.
+[2025-11-22 02:19:59] Processing request body...
+[2025-11-22 02:19:59] JSON body decoded successfully.
+[2025-11-22 02:19:59] CSRF token validated.
+[2025-11-22 02:19:59] Prompt sanitized and validated.
+[2025-11-22 02:19:59] Executing cURL request...
+[2025-11-22 02:20:01] Received HTTP 200 from Gemini API.
+[2025-11-22 03:18:55] Script start. Validating environment and request...
+[2025-11-22 03:18:55] CORS check passed.
+[2025-11-22 03:18:55] Request method check passed.
+[2025-11-22 03:18:55] API key check passed.
+[2025-11-22 03:18:55] Rate limit check passed.
+[2025-11-22 03:18:55] Processing request body...
+[2025-11-22 03:18:55] JSON body decoded successfully.
+[2025-11-22 03:18:55] CSRF token validated.
+[2025-11-22 03:18:55] Prompt sanitized and validated.
+[2025-11-22 03:18:55] Executing cURL request...
+[2025-11-22 03:19:01] Received HTTP 200 from Gemini API.
+[2025-11-22 03:19:14] Script start. Validating environment and request...
+[2025-11-22 03:19:14] CORS check passed.
+[2025-11-22 03:19:14] Request method check passed.
+[2025-11-22 03:19:14] API key check passed.
+[2025-11-22 03:19:14] Rate limit check passed.
+[2025-11-22 03:19:14] Processing request body...
+[2025-11-22 03:19:14] JSON body decoded successfully.
+[2025-11-22 03:19:14] CSRF token validated.
+[2025-11-22 03:19:14] Prompt sanitized and validated.
+[2025-11-22 03:19:14] Executing cURL request...
+[2025-11-22 03:19:18] Received HTTP 200 from Gemini API.
+[2025-11-22 03:19:44] Script start. Validating environment and request...
+[2025-11-22 03:19:44] CORS check passed.
+[2025-11-22 03:19:44] Request method check passed.
+[2025-11-22 03:19:44] API key check passed.
+[2025-11-22 03:19:44] Rate limit check passed.
+[2025-11-22 03:19:44] Processing request body...
+[2025-11-22 03:19:44] JSON body decoded successfully.
+[2025-11-22 03:19:44] CSRF token validated.
+[2025-11-22 03:19:44] Prompt sanitized and validated.
+[2025-11-22 03:19:44] Executing cURL request...
+[2025-11-22 03:19:47] Received HTTP 200 from Gemini API.
+[2025-11-24 08:51:35] Script start. Validating environment and request...
+[2025-11-24 08:51:35] CORS check passed.
+[2025-11-24 08:51:35] Request method check passed.
+[2025-11-24 08:51:35] API key check passed.
+[2025-11-24 08:51:35] Rate limit check passed.
+[2025-11-24 08:51:35] Processing request body...
+[2025-11-24 08:51:35] JSON body decoded successfully.
+[2025-11-24 08:51:35] CSRF token validated.
+[2025-11-24 08:51:35] Prompt sanitized and validated.
+[2025-11-24 08:51:35] Executing cURL request...
+[2025-11-24 08:51:38] Received HTTP 200 from Gemini API.
+[2025-11-24 08:57:38] Script start. Validating environment and request...
+[2025-11-24 08:57:38] CORS check passed.
+[2025-11-24 08:57:38] Request method check passed.
+[2025-11-24 08:57:38] API key check passed.
+[2025-11-24 08:57:38] Rate limit check passed.
+[2025-11-24 08:57:38] Processing request body...
+[2025-11-24 08:57:38] JSON body decoded successfully.
+[2025-11-24 08:57:38] CSRF token validated.
+[2025-11-24 08:57:38] Prompt sanitized and validated.
+[2025-11-24 08:57:38] Executing cURL request...
+[2025-11-24 08:57:40] Received HTTP 200 from Gemini API.
+[2025-11-24 09:00:57] Script start. Validating environment and request...
+[2025-11-24 09:00:57] CORS check passed.
+[2025-11-24 09:00:57] Request method check passed.
+[2025-11-24 09:00:57] API key check passed.
+[2025-11-24 09:00:57] Rate limit check passed.
+[2025-11-24 09:00:57] Processing request body...
+[2025-11-24 09:00:57] JSON body decoded successfully.
+[2025-11-24 09:00:57] CSRF token validated.
+[2025-11-24 09:00:57] Prompt sanitized and validated.
+[2025-11-24 09:00:57] Executing cURL request...
+[2025-11-24 09:01:00] Received HTTP 200 from Gemini API.
+[2025-11-24 09:17:06] Script start. Validating environment and request...
+[2025-11-24 09:17:06] CORS check passed.
+[2025-11-24 09:17:06] Request method check passed.
+[2025-11-24 09:17:06] API key check passed.
+[2025-11-24 09:17:06] Rate limit check passed.
+[2025-11-24 09:17:06] Processing request body...
+[2025-11-24 09:17:06] JSON body decoded successfully.
+[2025-11-24 09:17:06] CSRF token validated.
+[2025-11-24 09:17:06] Prompt sanitized and validated.
+[2025-11-24 09:17:07] Executing cURL request...
+[2025-11-24 09:17:18] cURL Error calling Gemini API: Recv failure: Connection was aborted
+[2025-11-24 09:17:32] Script start. Validating environment and request...
+[2025-11-24 09:17:32] CORS check passed.
+[2025-11-24 09:17:32] Request method check passed.
+[2025-11-24 09:17:32] API key check passed.
+[2025-11-24 09:17:32] Rate limit check passed.
+[2025-11-24 09:17:32] Processing request body...
+[2025-11-24 09:17:32] JSON body decoded successfully.
+[2025-11-24 09:17:32] CSRF token validated.
+[2025-11-24 09:17:32] Prompt sanitized and validated.
+[2025-11-24 09:17:32] Executing cURL request...
+[2025-11-24 09:17:40] Received HTTP 200 from Gemini API.
+[2025-11-24 10:06:50] Script start. Validating environment and request...
+[2025-11-24 10:06:50] CORS check passed.
+[2025-11-24 10:06:50] Request method check passed.
+[2025-11-24 10:06:50] API key check passed.
+[2025-11-24 10:06:50] Rate limit check passed.
+[2025-11-24 10:06:50] Processing request body...
+[2025-11-24 10:06:50] JSON body decoded successfully.
+[2025-11-24 10:06:50] CSRF token validated.
+[2025-11-24 10:06:50] Prompt sanitized and validated.
+[2025-11-24 10:06:50] Executing cURL request...
+[2025-11-24 10:07:00] Received HTTP 200 from Gemini API.
+[2025-11-24 10:41:18] Script start. Validating environment and request...
+[2025-11-24 10:41:18] CORS check passed.
+[2025-11-24 10:41:18] Request method check passed.
+[2025-11-24 10:41:18] API key check passed.
+[2025-11-24 10:41:18] Rate limit check passed.
+[2025-11-24 10:41:18] Processing request body...
+[2025-11-24 10:41:18] JSON body decoded successfully.
+[2025-11-24 10:41:18] CSRF token validated.
+[2025-11-24 10:41:18] Prompt sanitized and validated.
+[2025-11-24 10:41:18] Executing cURL request...
+[2025-11-24 10:41:21] Received HTTP 200 from Gemini API.
+[2025-11-24 11:21:08] Script start. Validating environment and request...
+[2025-11-24 11:21:08] CORS check passed.
+[2025-11-24 11:21:08] Request method check passed.
+[2025-11-24 11:21:08] API key check passed.
+[2025-11-24 11:21:08] Rate limit check passed.
+[2025-11-24 11:21:08] Processing request body...
+[2025-11-24 11:21:08] JSON body decoded successfully.
+[2025-11-24 11:21:08] CSRF token validated.
+[2025-11-24 11:21:08] Prompt sanitized and validated.
+[2025-11-24 11:21:08] Executing cURL request...
+[2025-11-24 11:21:10] Received HTTP 200 from Gemini API.
+[2025-11-24 11:21:43] Script start. Validating environment and request...
+[2025-11-24 11:21:43] CORS check passed.
+[2025-11-24 11:21:43] Request method check passed.
+[2025-11-24 11:21:43] API key check passed.
+[2025-11-24 11:21:43] Rate limit check passed.
+[2025-11-24 11:21:43] Processing request body...
+[2025-11-24 11:21:43] JSON body decoded successfully.
+[2025-11-24 11:21:43] CSRF token validated.
+[2025-11-24 11:21:43] Prompt sanitized and validated.
+[2025-11-24 11:21:43] Executing cURL request...
+[2025-11-24 11:21:48] Received HTTP 200 from Gemini API.
+[2025-11-24 11:34:43] Script start. Validating environment and request...
+[2025-11-24 11:34:43] CORS check passed.
+[2025-11-24 11:34:43] Request method check passed.
+[2025-11-24 11:34:43] API key check passed.
+[2025-11-24 11:34:43] Rate limit check passed.
+[2025-11-24 11:34:43] Processing request body...
+[2025-11-24 11:34:43] JSON body decoded successfully.
+[2025-11-24 11:34:43] CSRF token validated.
+[2025-11-24 11:34:43] Prompt sanitized and validated.
+[2025-11-24 11:34:43] Executing cURL request...
+[2025-11-24 11:34:49] Received HTTP 200 from Gemini API.
+[2025-11-24 11:35:19] Script start. Validating environment and request...
+[2025-11-24 11:35:19] CORS check passed.
+[2025-11-24 11:35:19] Request method check passed.
+[2025-11-24 11:35:19] API key check passed.
+[2025-11-24 11:35:19] Rate limit check passed.
+[2025-11-24 11:35:19] Processing request body...
+[2025-11-24 11:35:19] JSON body decoded successfully.
+[2025-11-24 11:35:19] CSRF token validated.
+[2025-11-24 11:35:19] Prompt sanitized and validated.
+[2025-11-24 11:35:19] Executing cURL request...
+[2025-11-24 11:35:25] Received HTTP 200 from Gemini API.
+[2025-11-25 02:22:03] Script start. Validating environment and request...
+[2025-11-25 02:22:03] CORS check passed.
+[2025-11-25 02:22:03] Request method check passed.
+[2025-11-25 02:22:03] API key check passed.
+[2025-11-25 02:22:03] Rate limit check passed.
+[2025-11-25 02:22:03] Processing request body...
+[2025-11-25 02:22:03] JSON body decoded successfully.
+[2025-11-25 02:22:03] CSRF token validated.
+[2025-11-25 02:22:03] Prompt sanitized and validated.
+[2025-11-25 02:22:03] Executing cURL request...
+[2025-11-25 02:22:07] Received HTTP 200 from Gemini API.
+[2025-11-26 09:14:28] Script start. Validating environment and request...
+[2025-11-26 09:14:28] CORS check passed.
+[2025-11-26 09:14:28] Request method check passed.
+[2025-11-26 09:14:28] API key check passed.
+[2025-11-26 09:14:28] Rate limit check passed.
+[2025-11-26 09:14:28] Processing request body...
+[2025-11-26 09:14:28] JSON body decoded successfully.
+[2025-11-26 09:14:28] CSRF token validated.
+[2025-11-26 09:14:28] Prompt sanitized and validated.
+[2025-11-26 09:14:28] Executing cURL request...
+[2025-11-26 09:14:31] Received HTTP 200 from Gemini API.
+[2025-11-26 09:15:01] Script start. Validating environment and request...
+[2025-11-26 09:15:01] CORS check passed.
+[2025-11-26 09:15:01] Request method check passed.
+[2025-11-26 09:15:01] API key check passed.
+[2025-11-26 09:15:01] Rate limit check passed.
+[2025-11-26 09:15:01] Processing request body...
+[2025-11-26 09:15:01] JSON body decoded successfully.
+[2025-11-26 09:15:01] CSRF token validated.
+[2025-11-26 09:15:01] Prompt sanitized and validated.
+[2025-11-26 09:15:01] Executing cURL request...
+[2025-11-26 09:15:07] Received HTTP 200 from Gemini API.
+[2025-11-26 15:37:47] Script start. Validating environment and request...
+[2025-11-26 15:37:47] CORS check passed.
+[2025-11-26 15:37:47] Request method check passed.
+[2025-11-26 15:37:47] API key check passed.
+[2025-11-26 15:37:47] Rate limit check passed.
+[2025-11-26 15:37:47] Processing request body...
+[2025-11-26 15:37:47] JSON body decoded successfully.
+[2025-11-26 15:37:47] CSRF token validated.
+[2025-11-26 15:37:47] Prompt sanitized and validated.
+[2025-11-26 15:37:47] Executing cURL request...
+[2025-11-26 15:37:53] Received HTTP 200 from Gemini API.
+[2025-11-27 10:21:34] Script start. Validating environment and request...
+[2025-11-27 10:21:34] CORS check passed.
+[2025-11-27 10:21:34] Request method check passed.
+[2025-11-27 10:21:34] API key check passed.
+[2025-11-27 10:21:34] Rate limit check passed.
+[2025-11-27 10:21:34] Processing request body...
+[2025-11-27 10:21:34] JSON body decoded successfully.
+[2025-11-27 10:21:34] CSRF token validated.
+[2025-11-27 10:21:34] Prompt sanitized and validated.
+[2025-11-27 10:21:34] Executing cURL request...
+[2025-11-27 10:21:40] Received HTTP 200 from Gemini API.
+[2025-11-27 10:26:46] Script start. Validating environment and request...
+[2025-11-27 10:26:46] CORS check passed.
+[2025-11-27 10:26:46] Request method check passed.
+[2025-11-27 10:26:46] API key check passed.
+[2025-11-27 10:26:46] Rate limit check passed.
+[2025-11-27 10:26:46] Processing request body...
+[2025-11-27 10:26:46] JSON body decoded successfully.
+[2025-11-27 10:26:46] CSRF token validated.
+[2025-11-27 10:26:46] Prompt sanitized and validated.
+[2025-11-27 10:26:46] Executing cURL request...
+[2025-11-27 10:26:51] Received HTTP 200 from Gemini API.
+[2025-11-27 13:22:54] Script start. Validating environment and request...
+[2025-11-27 13:22:54] CORS check passed.
+[2025-11-27 13:22:54] Request method check passed.
+[2025-11-27 13:22:54] API key check passed.
+[2025-11-27 13:22:54] Rate limit check passed.
+[2025-11-27 13:22:54] Processing request body...
+[2025-11-27 13:22:54] JSON body decoded successfully.
+[2025-11-27 13:22:54] CSRF token validated.
+[2025-11-27 13:22:54] Prompt sanitized and validated.
+[2025-11-27 13:22:54] Executing cURL request...
+[2025-11-27 13:22:57] Received HTTP 200 from Gemini API.
+[2025-11-27 13:23:23] Script start. Validating environment and request...
+[2025-11-27 13:23:23] CORS check passed.
+[2025-11-27 13:23:23] Request method check passed.
+[2025-11-27 13:23:23] API key check passed.
+[2025-11-27 13:23:23] Rate limit check passed.
+[2025-11-27 13:23:23] Processing request body...
+[2025-11-27 13:23:23] JSON body decoded successfully.
+[2025-11-27 13:23:23] CSRF token validated.
+[2025-11-27 13:23:23] Prompt sanitized and validated.
+[2025-11-27 13:23:23] Executing cURL request...
+[2025-11-27 13:23:25] Received HTTP 200 from Gemini API.
+[2025-11-27 13:43:20] Script start. Validating environment and request...
+[2025-11-27 13:43:20] CORS check passed.
+[2025-11-27 13:43:20] Request method check passed.
+[2025-11-27 13:43:20] API key check passed.
+[2025-11-27 13:43:20] Rate limit check passed.
+[2025-11-27 13:43:20] Processing request body...
+[2025-11-27 13:43:20] JSON body decoded successfully.
+[2025-11-27 13:43:20] CSRF token validated.
+[2025-11-27 13:43:20] Prompt sanitized and validated.
+[2025-11-27 13:43:20] Executing cURL request...
+[2025-11-27 13:43:22] Received HTTP 200 from Gemini API.
+[2025-11-27 13:43:27] Script start. Validating environment and request...
+[2025-11-27 13:43:27] CORS check passed.
+[2025-11-27 13:43:27] Request method check passed.
+[2025-11-27 13:43:27] API key check passed.
+[2025-11-27 13:43:27] Rate limit check passed.
+[2025-11-27 13:43:27] Processing request body...
+[2025-11-27 13:43:27] JSON body decoded successfully.
+[2025-11-27 13:43:27] CSRF token validated.
+[2025-11-27 13:43:27] Prompt sanitized and validated.
+[2025-11-27 13:43:27] Executing cURL request...
+[2025-11-27 13:43:31] Received HTTP 200 from Gemini API.
+[2025-11-27 13:45:26] Script start. Validating environment and request...
+[2025-11-27 13:45:26] CORS check passed.
+[2025-11-27 13:45:26] Request method check passed.
+[2025-11-27 13:45:26] API key check passed.
+[2025-11-27 13:45:26] Rate limit check passed.
+[2025-11-27 13:45:26] Processing request body...
+[2025-11-27 13:45:26] JSON body decoded successfully.
+[2025-11-27 13:45:26] CSRF token validated.
+[2025-11-27 13:45:26] Prompt sanitized and validated.
+[2025-11-27 13:45:26] Executing cURL request...
+[2025-11-27 13:45:31] Received HTTP 200 from Gemini API.
+[2025-11-27 13:48:47] Script start. Validating environment and request...
+[2025-11-27 13:48:47] CORS check passed.
+[2025-11-27 13:48:47] Request method check passed.
+[2025-11-27 13:48:47] API key check passed.
+[2025-11-27 13:48:47] Rate limit check passed.
+[2025-11-27 13:48:47] Processing request body...
+[2025-11-27 13:48:47] JSON body decoded successfully.
+[2025-11-27 13:48:47] CSRF token validated.
+[2025-11-27 13:48:47] Prompt sanitized and validated.
+[2025-11-27 13:48:47] Executing cURL request...
+[2025-11-27 13:48:50] Received HTTP 200 from Gemini API.
+[2025-11-27 13:58:49] Script start. Validating environment and request...
+[2025-11-27 13:58:49] CORS check passed.
+[2025-11-27 13:58:49] Request method check passed.
+[2025-11-27 13:58:49] API key check passed.
+[2025-11-27 13:58:49] Rate limit check passed.
+[2025-11-27 13:58:49] Processing request body...
+[2025-11-27 13:58:49] JSON body decoded successfully.
+[2025-11-27 13:58:49] CSRF token validated.
+[2025-11-27 13:58:49] Prompt sanitized and validated.
+[2025-11-27 13:58:49] Executing cURL request...
+[2025-11-27 13:58:52] Received HTTP 200 from Gemini API.
+[2025-11-27 14:04:45] Script start. Validating environment and request...
+[2025-11-27 14:04:45] CORS check passed.
+[2025-11-27 14:04:45] Request method check passed.
+[2025-11-27 14:04:45] API key check passed.
+[2025-11-27 14:04:45] Rate limit check passed.
+[2025-11-27 14:04:45] Processing request body...
+[2025-11-27 14:04:45] JSON body decoded successfully.
+[2025-11-27 14:04:45] CSRF token validated.
+[2025-11-27 14:04:45] Prompt sanitized and validated.
+[2025-11-27 14:04:45] Executing cURL request...
+[2025-11-27 14:04:48] Received HTTP 200 from Gemini API.
+[2025-11-27 14:13:12] Script start. Validating environment and request...
+[2025-11-27 14:13:12] CORS check passed.
+[2025-11-27 14:13:12] Request method check passed.
+[2025-11-27 14:13:12] API key check passed.
+[2025-11-27 14:13:12] Rate limit check passed.
+[2025-11-27 14:13:12] Processing request body...
+[2025-11-27 14:13:12] JSON body decoded successfully.
+[2025-11-27 14:13:12] CSRF token validated.
+[2025-11-27 14:13:12] Prompt sanitized and validated.
+[2025-11-27 14:13:12] Executing cURL request...
+[2025-11-27 14:13:16] Received HTTP 200 from Gemini API.
+[2025-11-27 14:17:02] Script start. Validating environment and request...
+[2025-11-27 14:17:02] CORS check passed.
+[2025-11-27 14:17:02] Request method check passed.
+[2025-11-27 14:17:02] API key check passed.
+[2025-11-27 14:17:02] Rate limit check passed.
+[2025-11-27 14:17:02] Processing request body...
+[2025-11-27 14:17:02] JSON body decoded successfully.
+[2025-11-27 14:17:02] CSRF token validated.
+[2025-11-27 14:17:02] Prompt sanitized and validated.
+[2025-11-27 14:17:02] Executing cURL request...
+[2025-11-27 14:17:06] Received HTTP 200 from Gemini API.
+[2025-11-27 15:10:46] Script start. Validating environment and request...
+[2025-11-27 15:10:46] CORS check passed.
+[2025-11-27 15:10:46] Request method check passed.
+[2025-11-27 15:10:46] API key check passed.
+[2025-11-27 15:10:46] Rate limit check passed.
+[2025-11-27 15:10:46] Processing request body...
+[2025-11-27 15:10:46] JSON body decoded successfully.
+[2025-11-27 15:10:46] CSRF token validated.
+[2025-11-27 15:10:46] Prompt sanitized and validated.
+[2025-11-27 15:10:46] Executing cURL request...
+[2025-11-27 15:10:52] Received HTTP 200 from Gemini API.
+[2025-11-27 15:14:04] Script start. Validating environment and request...
+[2025-11-27 15:14:04] CORS check passed.
+[2025-11-27 15:14:04] Request method check passed.
+[2025-11-27 15:14:04] API key check passed.
+[2025-11-27 15:14:04] Rate limit check passed.
+[2025-11-27 15:14:04] Processing request body...
+[2025-11-27 15:14:04] JSON body decoded successfully.
+[2025-11-27 15:14:04] CSRF token validated.
+[2025-11-27 15:14:04] Prompt sanitized and validated.
+[2025-11-27 15:14:04] Executing cURL request...
+[2025-11-27 15:14:07] Received HTTP 200 from Gemini API.
+[2025-11-27 15:14:43] Script start. Validating environment and request...
+[2025-11-27 15:14:43] CORS check passed.
+[2025-11-27 15:14:43] Request method check passed.
+[2025-11-27 15:14:43] API key check passed.
+[2025-11-27 15:14:43] Rate limit check passed.
+[2025-11-27 15:14:43] Processing request body...
+[2025-11-27 15:14:43] JSON body decoded successfully.
+[2025-11-27 15:14:43] CSRF token validated.
+[2025-11-27 15:14:43] Prompt sanitized and validated.
+[2025-11-27 15:14:43] Executing cURL request...
+[2025-11-27 15:14:45] Received HTTP 200 from Gemini API.
+[2025-11-27 15:20:55] Script start. Validating environment and request...
+[2025-11-27 15:20:55] CORS check passed.
+[2025-11-27 15:20:55] Request method check passed.
+[2025-11-27 15:20:55] API key check passed.
+[2025-11-27 15:20:55] Rate limit check passed.
+[2025-11-27 15:20:55] Processing request body...
+[2025-11-27 15:20:55] JSON body decoded successfully.
+[2025-11-27 15:20:55] CSRF token validated.
+[2025-11-27 15:20:55] Prompt sanitized and validated.
+[2025-11-27 15:20:55] Executing cURL request...
+[2025-11-27 15:20:59] Received HTTP 200 from Gemini API.
+[2025-11-27 15:21:07] Script start. Validating environment and request...
+[2025-11-27 15:21:07] CORS check passed.
+[2025-11-27 15:21:07] Request method check passed.
+[2025-11-27 15:21:07] API key check passed.
+[2025-11-27 15:21:07] Rate limit check passed.
+[2025-11-27 15:21:07] Processing request body...
+[2025-11-27 15:21:07] JSON body decoded successfully.
+[2025-11-27 15:21:07] CSRF token validated.
+[2025-11-27 15:21:07] Prompt sanitized and validated.
+[2025-11-27 15:21:07] Executing cURL request...
+[2025-11-27 15:21:10] Received HTTP 200 from Gemini API.
+[2025-11-27 15:21:30] Script start. Validating environment and request...
+[2025-11-27 15:21:30] CORS check passed.
+[2025-11-27 15:21:30] Request method check passed.
+[2025-11-27 15:21:30] API key check passed.
+[2025-11-27 15:21:30] Rate limit check passed.
+[2025-11-27 15:21:30] Processing request body...
+[2025-11-27 15:21:30] JSON body decoded successfully.
+[2025-11-27 15:21:30] CSRF token validated.
+[2025-11-27 15:21:30] Prompt sanitized and validated.
+[2025-11-27 15:21:30] Executing cURL request...
+[2025-11-27 15:21:33] Received HTTP 200 from Gemini API.
+[2025-11-27 15:21:42] Script start. Validating environment and request...
+[2025-11-27 15:21:42] CORS check passed.
+[2025-11-27 15:21:42] Request method check passed.
+[2025-11-27 15:21:42] API key check passed.
+[2025-11-27 15:21:42] Rate limit check passed.
+[2025-11-27 15:21:42] Processing request body...
+[2025-11-27 15:21:42] JSON body decoded successfully.
+[2025-11-27 15:21:42] CSRF token validated.
+[2025-11-27 15:21:42] Prompt sanitized and validated.
+[2025-11-27 15:21:42] Executing cURL request...
+[2025-11-27 15:21:48] Received HTTP 200 from Gemini API.
+[2025-11-27 15:27:45] Script start. Validating environment and request...
+[2025-11-27 15:27:45] CORS check passed.
+[2025-11-27 15:27:45] Request method check passed.
+[2025-11-27 15:27:45] API key check passed.
+[2025-11-27 15:27:45] Rate limit check passed.
+[2025-11-27 15:27:45] Processing request body...
+[2025-11-27 15:27:45] JSON body decoded successfully.
+[2025-11-27 15:27:45] CSRF token validated.
+[2025-11-27 15:27:45] Prompt sanitized and validated.
+[2025-11-27 15:27:45] Executing cURL request...
+[2025-11-27 15:27:49] Received HTTP 200 from Gemini API.
+[2025-11-27 15:27:59] Script start. Validating environment and request...
+[2025-11-27 15:27:59] CORS check passed.
+[2025-11-27 15:27:59] Request method check passed.
+[2025-11-27 15:27:59] API key check passed.
+[2025-11-27 15:27:59] Rate limit check passed.
+[2025-11-27 15:27:59] Processing request body...
+[2025-11-27 15:27:59] JSON body decoded successfully.
+[2025-11-27 15:27:59] CSRF token validated.
+[2025-11-27 15:27:59] Prompt sanitized and validated.
+[2025-11-27 15:27:59] Executing cURL request...
+[2025-11-27 15:28:04] Received HTTP 200 from Gemini API.
+[2025-11-27 15:28:20] Script start. Validating environment and request...
+[2025-11-27 15:28:20] CORS check passed.
+[2025-11-27 15:28:20] Request method check passed.
+[2025-11-27 15:28:20] API key check passed.
+[2025-11-27 15:28:20] Rate limit check passed.
+[2025-11-27 15:28:20] Processing request body...
+[2025-11-27 15:28:20] JSON body decoded successfully.
+[2025-11-27 15:28:20] CSRF token validated.
+[2025-11-27 15:28:20] Prompt sanitized and validated.
+[2025-11-27 15:28:20] Executing cURL request...
+[2025-11-27 15:28:24] Received HTTP 200 from Gemini API.
+[2025-11-27 15:28:40] Script start. Validating environment and request...
+[2025-11-27 15:28:40] CORS check passed.
+[2025-11-27 15:28:40] Request method check passed.
+[2025-11-27 15:28:40] API key check passed.
+[2025-11-27 15:28:40] Rate limit check passed.
+[2025-11-27 15:28:40] Processing request body...
+[2025-11-27 15:28:40] JSON body decoded successfully.
+[2025-11-27 15:28:40] CSRF token validated.
+[2025-11-27 15:28:40] Prompt sanitized and validated.
+[2025-11-27 15:28:40] Executing cURL request...
+[2025-11-27 15:28:43] Received HTTP 200 from Gemini API.
+[2025-11-28 04:01:01] Script start. Validating environment and request...
+[2025-11-28 04:01:01] CORS check passed.
+[2025-11-28 04:01:01] Request method check passed.
+[2025-11-28 04:01:01] API key check passed.
+[2025-11-28 04:01:01] Rate limit check passed.
+[2025-11-28 04:01:01] Processing request body...
+[2025-11-28 04:01:01] JSON body decoded successfully.
+[2025-11-28 04:01:01] CSRF token validated.
+[2025-11-28 04:01:01] Prompt sanitized and validated.
+[2025-11-28 04:01:01] Executing cURL request...
+[2025-11-28 04:01:04] Received HTTP 200 from Gemini API.
+[2025-11-28 04:04:23] Script start. Validating environment and request...
+[2025-11-28 04:04:23] CORS check passed.
+[2025-11-28 04:04:23] Request method check passed.
+[2025-11-28 04:04:23] API key check passed.
+[2025-11-28 04:04:23] Rate limit check passed.
+[2025-11-28 04:04:23] Processing request body...
+[2025-11-28 04:04:23] JSON body decoded successfully.
+[2025-11-28 04:04:23] CSRF token validated.
+[2025-11-28 04:04:23] Prompt sanitized and validated.
+[2025-11-28 04:04:23] Executing cURL request...
+[2025-11-28 04:04:26] Received HTTP 200 from Gemini API.
+[2025-11-28 04:04:40] Script start. Validating environment and request...
+[2025-11-28 04:04:40] CORS check passed.
+[2025-11-28 04:04:40] Request method check passed.
+[2025-11-28 04:04:40] API key check passed.
+[2025-11-28 04:04:40] Rate limit check passed.
+[2025-11-28 04:04:40] Processing request body...
+[2025-11-28 04:04:40] JSON body decoded successfully.
+[2025-11-28 04:04:40] CSRF token validated.
+[2025-11-28 04:04:40] Prompt sanitized and validated.
+[2025-11-28 04:04:40] Executing cURL request...
+[2025-11-28 04:04:47] Received HTTP 200 from Gemini API.
+[2025-11-28 04:05:12] Script start. Validating environment and request...
+[2025-11-28 04:05:12] CORS check passed.
+[2025-11-28 04:05:12] Request method check passed.
+[2025-11-28 04:05:12] API key check passed.
+[2025-11-28 04:05:12] Rate limit check passed.
+[2025-11-28 04:05:12] Processing request body...
+[2025-11-28 04:05:12] JSON body decoded successfully.
+[2025-11-28 04:05:12] CSRF token validated.
+[2025-11-28 04:05:12] Prompt sanitized and validated.
+[2025-11-28 04:05:12] Executing cURL request...
+[2025-11-28 04:05:17] Received HTTP 200 from Gemini API.
+[2025-11-28 04:05:40] Script start. Validating environment and request...
+[2025-11-28 04:05:40] CORS check passed.
+[2025-11-28 04:05:40] Request method check passed.
+[2025-11-28 04:05:40] API key check passed.
+[2025-11-28 04:05:40] Rate limit check passed.
+[2025-11-28 04:05:40] Processing request body...
+[2025-11-28 04:05:40] JSON body decoded successfully.
+[2025-11-28 04:05:40] CSRF token validated.
+[2025-11-28 04:05:40] Prompt sanitized and validated.
+[2025-11-28 04:05:40] Executing cURL request...
+[2025-11-28 04:05:46] Received HTTP 200 from Gemini API.
+[2025-11-28 06:29:29] Script start. Validating environment and request...
+[2025-11-28 06:29:29] CORS check passed.
+[2025-11-28 06:29:29] Request method check passed.
+[2025-11-28 06:29:29] API key check passed.
+[2025-11-28 06:29:29] Rate limit check passed.
+[2025-11-28 06:29:29] Processing request body...
+[2025-11-28 06:29:29] JSON body decoded successfully.
+[2025-11-28 06:29:29] CSRF token validated.
+[2025-11-28 06:29:29] Prompt sanitized and validated.
+[2025-11-28 06:29:29] Executing cURL request...
+[2025-11-28 06:29:32] Received HTTP 200 from Gemini API.
+[2025-11-28 06:29:40] Script start. Validating environment and request...
+[2025-11-28 06:29:40] CORS check passed.
+[2025-11-28 06:29:40] Request method check passed.
+[2025-11-28 06:29:40] API key check passed.
+[2025-11-28 06:29:40] Rate limit check passed.
+[2025-11-28 06:29:40] Processing request body...
+[2025-11-28 06:29:40] JSON body decoded successfully.
+[2025-11-28 06:29:40] CSRF token validated.
+[2025-11-28 06:29:40] Prompt sanitized and validated.
+[2025-11-28 06:29:40] Executing cURL request...
+[2025-11-28 06:29:44] Received HTTP 200 from Gemini API.
+[2025-11-28 06:29:56] Script start. Validating environment and request...
+[2025-11-28 06:29:56] CORS check passed.
+[2025-11-28 06:29:56] Request method check passed.
+[2025-11-28 06:29:56] API key check passed.
+[2025-11-28 06:29:56] Rate limit check passed.
+[2025-11-28 06:29:56] Processing request body...
+[2025-11-28 06:29:56] JSON body decoded successfully.
+[2025-11-28 06:29:56] CSRF token validated.
+[2025-11-28 06:29:56] Prompt sanitized and validated.
+[2025-11-28 06:29:56] Executing cURL request...
+[2025-11-28 06:30:01] Received HTTP 200 from Gemini API.
+[2025-11-28 06:30:23] Script start. Validating environment and request...
+[2025-11-28 06:30:23] CORS check passed.
+[2025-11-28 06:30:23] Request method check passed.
+[2025-11-28 06:30:23] API key check passed.
+[2025-11-28 06:30:23] Rate limit check passed.
+[2025-11-28 06:30:23] Processing request body...
+[2025-11-28 06:30:23] JSON body decoded successfully.
+[2025-11-28 06:30:23] CSRF token validated.
+[2025-11-28 06:30:23] Prompt sanitized and validated.
+[2025-11-28 06:30:23] Executing cURL request...
+[2025-11-28 06:30:28] Received HTTP 200 from Gemini API.
+[2025-11-28 06:37:56] Script start. Validating environment and request...
+[2025-11-28 06:37:56] CORS check passed.
+[2025-11-28 06:37:56] Request method check passed.
+[2025-11-28 06:37:56] API key check passed.
+[2025-11-28 06:37:56] Rate limit check passed.
+[2025-11-28 06:37:56] Processing request body...
+[2025-11-28 06:37:56] JSON body decoded successfully.
+[2025-11-28 06:37:56] CSRF token validated.
+[2025-11-28 06:37:56] Prompt sanitized and validated.
+[2025-11-28 06:37:56] Executing cURL request...
+[2025-11-28 06:38:00] Received HTTP 200 from Gemini API.
+[2025-11-28 16:31:52] Script start. Validating environment and request...
+[2025-11-28 16:31:52] CORS check passed.
+[2025-11-28 16:31:52] Request method check passed.
+[2025-11-28 16:31:52] API key check passed.
+[2025-11-28 16:31:52] Rate limit check passed.
+[2025-11-28 16:31:52] Processing request body...
+[2025-11-28 16:31:52] JSON body decoded successfully.
+[2025-11-28 16:31:52] CSRF token validated.
+[2025-11-28 16:31:52] Prompt sanitized and validated.
+[2025-11-28 16:31:52] Executing cURL request...
+[2025-11-28 16:31:59] Received HTTP 200 from Gemini API.
+[2025-11-29 01:25:43] Script start. Validating environment and request...
+[2025-11-29 01:25:43] CORS check passed.
+[2025-11-29 01:25:43] Request method check passed.
+[2025-11-29 01:25:43] API key check passed.
+[2025-11-29 01:25:43] Rate limit check passed.
+[2025-11-29 01:25:43] Processing request body...
+[2025-11-29 01:25:43] JSON body decoded successfully.
+[2025-11-29 01:25:43] CSRF token validated.
+[2025-11-29 01:25:43] Prompt sanitized and validated.
+[2025-11-29 01:25:43] Executing cURL request...
+[2025-11-29 01:25:48] Received HTTP 200 from Gemini API.
+[2025-12-04 16:52:26] Script start. Validating environment and request...
+[2025-12-04 16:52:26] CORS check passed.
+[2025-12-04 16:52:26] Request method check passed.
+[2025-12-04 16:52:26] API key check passed.
+[2025-12-04 16:52:26] Rate limit check passed.
+[2025-12-04 16:52:26] Processing request body...
+[2025-12-04 16:52:26] JSON body decoded successfully.
+[2025-12-04 16:52:26] CSRF token validated.
+[2025-12-04 16:52:26] Prompt sanitized and validated.
+[2025-12-04 16:52:26] Executing cURL request...
+[2025-12-04 16:52:29] Received HTTP 200 from Gemini API.
+[2025-12-04 16:53:17] Script start. Validating environment and request...
+[2025-12-04 16:53:17] CORS check passed.
+[2025-12-04 16:53:17] Request method check passed.
+[2025-12-04 16:53:17] API key check passed.
+[2025-12-04 16:53:17] Rate limit check passed.
+[2025-12-04 16:53:17] Processing request body...
+[2025-12-04 16:53:17] JSON body decoded successfully.
+[2025-12-04 16:53:17] CSRF token validated.
+[2025-12-04 16:53:17] Prompt sanitized and validated.
+[2025-12-04 16:53:17] Executing cURL request...
+[2025-12-04 16:53:22] Received HTTP 200 from Gemini API.
+[2025-12-14 13:59:38] Script start. Validating environment and request...
+[2025-12-14 13:59:38] CORS check passed.
+[2025-12-14 13:59:38] Request method check passed.
+[2025-12-14 13:59:38] API key check passed.
+[2025-12-14 13:59:38] Rate limit check passed.
+[2025-12-14 13:59:38] Processing request body...
+[2025-12-14 13:59:38] JSON body decoded successfully.
+[2025-12-14 13:59:38] CSRF token validated.
+[2025-12-14 13:59:38] Prompt sanitized and validated.
+[2025-12-14 13:59:38] Executing cURL request...
+[2025-12-14 13:59:42] Received HTTP 200 from Gemini API.
+[2025-12-14 14:20:26] Script start. Validating environment and request...
+[2025-12-14 14:20:26] CORS check passed.
+[2025-12-14 14:20:26] Request method check passed.
+[2025-12-14 14:20:26] API key check passed.
+[2025-12-14 14:20:26] Rate limit check passed.
+[2025-12-14 14:20:26] Processing request body...
+[2025-12-14 14:20:26] JSON body decoded successfully.
+[2025-12-14 14:20:26] CSRF token validated.
+[2025-12-14 14:20:26] Prompt sanitized and validated.
+[2025-12-14 14:20:26] Executing cURL request...
+[2025-12-14 14:20:29] Received HTTP 200 from Gemini API.
+[2025-12-14 14:20:34] Script start. Validating environment and request...
+[2025-12-14 14:20:34] CORS check passed.
+[2025-12-14 14:20:34] Request method check passed.
+[2025-12-14 14:20:34] API key check passed.
+[2025-12-14 14:20:34] Rate limit check passed.
+[2025-12-14 14:20:34] Processing request body...
+[2025-12-14 14:20:34] JSON body decoded successfully.
+[2025-12-14 14:20:34] CSRF token validated.
+[2025-12-14 14:20:34] Prompt sanitized and validated.
+[2025-12-14 14:20:34] Executing cURL request...
+[2025-12-14 14:20:38] Received HTTP 200 from Gemini API.
+[2025-12-14 14:20:51] Script start. Validating environment and request...
+[2025-12-14 14:20:51] CORS check passed.
+[2025-12-14 14:20:51] Request method check passed.
+[2025-12-14 14:20:51] API key check passed.
+[2025-12-14 14:20:51] Rate limit check passed.
+[2025-12-14 14:20:51] Processing request body...
+[2025-12-14 14:20:51] JSON body decoded successfully.
+[2025-12-14 14:20:51] CSRF token validated.
+[2025-12-14 14:20:51] Prompt sanitized and validated.
+[2025-12-14 14:20:51] Executing cURL request...
+[2025-12-14 14:20:56] Received HTTP 200 from Gemini API.
+[2025-12-14 14:21:05] Script start. Validating environment and request...
+[2025-12-14 14:21:05] CORS check passed.
+[2025-12-14 14:21:05] Request method check passed.
+[2025-12-14 14:21:05] API key check passed.
+[2025-12-14 14:21:05] Rate limit check passed.
+[2025-12-14 14:21:05] Processing request body...
+[2025-12-14 14:21:05] JSON body decoded successfully.
+[2025-12-14 14:21:05] CSRF token validated.
+[2025-12-14 14:21:05] Prompt sanitized and validated.
+[2025-12-14 14:21:05] Executing cURL request...
+[2025-12-14 14:21:10] Received HTTP 200 from Gemini API.
+[2025-12-14 14:21:21] Script start. Validating environment and request...
+[2025-12-14 14:21:21] CORS check passed.
+[2025-12-14 14:21:21] Request method check passed.
+[2025-12-14 14:21:21] API key check passed.
+[2025-12-14 14:21:21] Rate limit check passed.
+[2025-12-14 14:21:21] Processing request body...
+[2025-12-14 14:21:21] JSON body decoded successfully.
+[2025-12-14 14:21:21] CSRF token validated.
+[2025-12-14 14:21:21] Prompt sanitized and validated.
+[2025-12-14 14:21:21] Executing cURL request...
+[2025-12-14 14:21:25] Received HTTP 200 from Gemini API.
+[2025-12-14 14:21:42] Script start. Validating environment and request...
+[2025-12-14 14:21:42] CORS check passed.
+[2025-12-14 14:21:42] Request method check passed.
+[2025-12-14 14:21:42] API key check passed.
+[2025-12-14 14:21:42] Rate limit check passed.
+[2025-12-14 14:21:42] Processing request body...
+[2025-12-14 14:21:42] JSON body decoded successfully.
+[2025-12-14 14:21:42] CSRF token validated.
+[2025-12-14 14:21:42] Prompt sanitized and validated.
+[2025-12-14 14:21:42] Executing cURL request...
+[2025-12-14 14:21:46] Received HTTP 200 from Gemini API.
+[2025-12-14 14:22:05] Script start. Validating environment and request...
+[2025-12-14 14:22:05] CORS check passed.
+[2025-12-14 14:22:05] Request method check passed.
+[2025-12-14 14:22:05] API key check passed.
+[2025-12-14 14:22:05] Rate limit check passed.
+[2025-12-14 14:22:05] Processing request body...
+[2025-12-14 14:22:05] JSON body decoded successfully.
+[2025-12-14 14:22:05] CSRF token validated.
+[2025-12-14 14:22:05] Prompt sanitized and validated.
+[2025-12-14 14:22:05] Executing cURL request...
+[2025-12-14 14:22:09] Received HTTP 200 from Gemini API.
+[2026-01-20 05:50:20] Script start. Validating environment and request...
+[2026-01-20 05:50:20] CORS check passed.
+[2026-01-20 05:50:20] Request method check passed.
+[2026-01-20 05:50:20] API key check passed.
+[2026-01-20 05:50:20] Rate limit check passed.
+[2026-01-20 05:50:20] Processing request body...
+[2026-01-20 05:50:20] JSON body decoded successfully.
+[2026-01-20 05:50:20] CSRF token validated.
+[2026-01-20 05:50:20] Prompt sanitized and validated.
+[2026-01-20 05:50:20] Executing cURL request...
+[2026-01-20 05:50:24] Received HTTP 200 from Gemini API.
+[2026-03-04 08:18:12] Script start. Validating environment and request...
+[2026-03-04 08:18:12] CORS check passed.
+[2026-03-04 08:18:12] Request method check passed.
+[2026-03-04 08:18:12] API key check passed.
+[2026-03-04 08:18:12] Rate limit check passed.
+[2026-03-04 08:18:12] Processing request body...
+[2026-03-04 08:18:12] JSON body decoded successfully.
+[2026-03-04 08:18:12] CSRF token validated.
+[2026-03-04 08:18:12] Prompt sanitized and validated.
+[2026-03-04 08:18:12] Executing cURL request...
+[2026-03-04 08:18:19] Received HTTP 200 from Gemini API.
+[2026-03-04 08:26:17] Script start. Validating environment and request...
+[2026-03-04 08:26:17] CORS check passed.
+[2026-03-04 08:26:17] Request method check passed.
+[2026-03-04 08:26:17] API key check passed.
+[2026-03-04 08:26:17] Rate limit check passed.
+[2026-03-04 08:26:17] Processing request body...
+[2026-03-04 08:26:17] JSON body decoded successfully.
+[2026-03-04 08:26:17] CSRF token validated.
+[2026-03-04 08:26:17] Prompt sanitized and validated.
+[2026-03-04 08:26:17] Executing cURL request...
+[2026-03-04 08:26:23] Received HTTP 200 from Gemini API.
+[2026-03-06 05:03:43] Script start. Validating environment and request...
+[2026-03-06 05:03:43] CORS check passed.
+[2026-03-06 05:03:43] Request method check passed.
+[2026-03-06 05:03:43] API key check passed.
+[2026-03-06 05:03:43] Rate limit check passed.
+[2026-03-06 05:03:43] Processing request body...
+[2026-03-06 05:03:43] JSON body decoded successfully.
+[2026-03-06 05:03:43] CSRF token validated.
+[2026-03-06 05:03:43] Prompt sanitized and validated.
+[2026-03-06 05:03:43] Executing cURL request...
+[2026-03-06 05:04:09] Received HTTP 200 from Gemini API.
+[2026-03-06 05:28:05] Script start. Validating environment and request...
+[2026-03-06 05:28:05] CORS check passed.
+[2026-03-06 05:28:05] Request method check passed.
+[2026-03-06 05:28:05] API key check passed.
+[2026-03-06 05:28:05] Rate limit check passed.
+[2026-03-06 05:28:05] Processing request body...
+[2026-03-06 05:28:05] JSON body decoded successfully.
+[2026-03-06 05:28:05] CSRF token validated.
+[2026-03-06 05:28:05] Prompt sanitized and validated.
+[2026-03-06 05:28:05] Executing cURL request...
+[2026-03-06 05:28:20] Received HTTP 200 from Gemini API.
+[2026-03-22 12:24:14] Script start. Validating environment and request...
+[2026-03-22 12:24:14] CORS check passed.
+[2026-03-22 12:24:14] Request method check passed.
+[2026-03-22 12:24:14] API key check passed.
+[2026-03-22 12:24:14] Rate limit check passed.
+[2026-03-22 12:24:14] Processing request body...
+[2026-03-22 12:24:14] JSON body decoded successfully.
+[2026-03-22 12:24:14] CSRF token validated.
+[2026-03-22 12:24:14] Prompt sanitized and validated.
+[2026-03-22 12:24:14] Executing cURL request...
+[2026-03-22 12:24:19] Received HTTP 200 from Gemini API.
+[2026-03-25 05:37:25] Script start. Validating environment and request...
+[2026-03-25 05:37:25] CORS check passed.
+[2026-03-25 05:37:25] Request method check passed.
+[2026-03-25 05:37:25] API key check passed.
+[2026-03-25 05:37:25] Rate limit check passed.
+[2026-03-25 05:37:25] Processing request body...
+[2026-03-25 05:37:25] JSON body decoded successfully.
+[2026-03-25 05:37:25] CSRF token validated.
+[2026-03-25 05:37:25] Prompt sanitized and validated.
+[2026-03-25 05:37:25] Executing cURL request...
+[2026-03-25 05:37:29] Received HTTP 200 from Gemini API.
+[2026-04-11 06:16:08] Script start. Validating environment and request...
+[2026-04-11 06:16:08] CORS check passed.
+[2026-04-11 06:16:08] Request method check passed.
+[2026-04-11 06:16:08] API key check passed.
+[2026-04-11 06:16:08] Rate limit check passed.
+[2026-04-11 06:16:08] Processing request body...
+[2026-04-11 06:16:08] JSON body decoded successfully.
+[2026-04-11 06:16:08] CSRF token validated.
+[2026-04-11 06:16:08] Prompt sanitized and validated.
+[2026-04-11 06:16:08] Executing cURL request...
+[2026-04-11 06:16:14] Received HTTP 200 from Gemini API.
+[2026-04-11 06:44:19] Script start. Validating environment and request...
+[2026-04-11 06:44:19] CORS check passed.
+[2026-04-11 06:44:19] Request method check passed.
+[2026-04-11 06:44:19] API key check passed.
+[2026-04-11 06:44:19] Rate limit check passed.
+[2026-04-11 06:44:19] Processing request body...
+[2026-04-11 06:44:19] JSON body decoded successfully.
+[2026-04-11 06:44:19] CSRF token validated.
+[2026-04-11 06:44:19] Prompt sanitized and validated.
+[2026-04-11 06:44:19] Executing cURL request...
+[2026-04-11 06:44:26] Received HTTP 200 from Gemini API.
+[2026-04-11 18:01:43] Script start. Validating environment and request...
+[2026-04-11 18:01:43] CORS check passed.
+[2026-04-11 18:01:43] Request method check passed.
+[2026-04-11 18:01:43] API key check passed.
+[2026-04-11 18:01:43] Rate limit check passed.
+[2026-04-11 18:01:43] Processing request body...
+[2026-04-11 18:01:43] JSON body decoded successfully.
+[2026-04-11 18:01:43] CSRF token validated.
+[2026-04-11 18:01:43] Prompt sanitized and validated.
+[2026-04-11 18:01:43] Executing cURL request...
+[2026-04-11 18:01:57] Received HTTP 200 from Gemini API.
